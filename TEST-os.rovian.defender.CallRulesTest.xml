@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="os.rovian.defender.CallRulesTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-23T20:59:59" hostname="runnervmee2he" time="0.048">
+  <properties/>
+  <testcase name="strictStopsForeignUnknownNumbersButNotLocalOnes" classname="os.rovian.defender.CallRulesTest" time="0.036"/>
+  <testcase name="contactsAlwaysRing" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="blockedNumbersMatchInEitherFormat" classname="os.rovian.defender.CallRulesTest" time="0.001"/>
+  <testcase name="contactsOnlyStopsEveryoneElse" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="normalizesInternationalPrefixes" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="aFakedCallerIdIsStoppedInStandard" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="offStillStopsBlockedNumbersButNothingElse" classname="os.rovian.defender.CallRulesTest" time="0.001"/>
+  <testcase name="hiddenNumbersOnlyStoppedWhenAsked" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="aRepeatCallDoesNotGetPastAFakedCallerId" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="shortNumbersDoNotMatchByTheirEnds" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="anOrdinaryUnknownLocalCallRings" classname="os.rovian.defender.CallRulesTest" time="0.001"/>
+  <testcase name="allowedNumbersAlwaysRingEvenIfFaked" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="aSecondCallWithinThreeMinutesGetsThrough" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="strictWithoutAKnownHomeCountryDoesNotGuess" classname="os.rovian.defender.CallRulesTest" time="0.0"/>
+  <testcase name="callingCodesCoverHomeCountries" classname="os.rovian.defender.CallRulesTest" time="0.003"/>
+  <testcase name="aFakedNumberIsNeverTextedBack" classname="os.rovian.defender.CallRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
