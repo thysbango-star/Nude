@@ -13,6 +13,13 @@
     <!-- To scan the code Nude shows on your PC (asked only when you tap Scan). -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Privacy Screen: a filter drawn over other apps, kept running by a foreground service with its own notification. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Call Guard's optional text back to a stopped caller (off until you turn it on; Android asks first). -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
     <application
         android:allowBackup="false"
@@ -49,6 +56,35 @@
                 <data android:mimeType="audio/*" />
             </intent-filter>
         </activity>
+        <!-- Call Guard: Android asks this service about each call from a number that isn't in your contacts. -->
+        <service
+            android:name=".calls.CallGuardService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+        <!-- Privacy Screen: the filter over other apps, and its Quick Settings tile. -->
+        <service
+            android:name=".privacy.PrivacyScreenService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Privacy Screen: a filter over other apps that hides the screen from people beside you, started and stopped by the user." />
+        </service>
+        <service
+            android:name=".privacy.PrivacyTile"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_shield"
+            android:label="Privacy Screen"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
         <activity
             android:name="com.journeyapps.barcodescanner.CaptureActivity"
             android:screenOrientation="fullSensor"

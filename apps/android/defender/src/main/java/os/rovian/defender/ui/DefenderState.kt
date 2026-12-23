@@ -48,6 +48,17 @@ class DefenderState(private val ctx: Context) {
 
     fun chooseTheme(t: String) { theme = t; prefs.edit().putString("theme", t).apply() }
 
+    /** Calls Call Guard stopped while the app was closed go into the Activity list. */
+    fun importStoppedCalls() {
+        val df = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
+        os.rovian.defender.calls.CallGuardPrefs(ctx).takeUnseen().sortedBy { it.time }.forEach { s ->
+            events.record(Category.CALL, if (s.reason == os.rovian.defender.calls.Reason.SPOOFED) os.rovian.defender.core.Severity.HIGH else os.rovian.defender.core.Severity.MEDIUM,
+                s.number ?: "Hidden number", "Call stopped: ${s.reason.title.replaceFirstChar { it.lowercase() }}",
+                s.reason.explanation + " Stopped ${df.format(s.time)}." + if (s.textedBack) " They were sent a text saying your phone is protected." else "",
+                "Nothing to do. If you know this number, open Privacy, Call Guard, and let it through.", key = "call:${s.time}")
+        }
+    }
+
     /** A full scan of settings and apps. `quiet` = on open, without the scanning animation. */
     suspend fun scan(quiet: Boolean = false) {
         if (scanning) return

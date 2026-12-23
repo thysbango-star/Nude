@@ -9,7 +9,7 @@ enum class Severity(val rank: Int, val label: String) {
 }
 
 enum class Category(val label: String) {
-    THREAT("Threat"), WEB("Website"), APP("App"), FILE("File"), PRIVACY("Privacy"), DEVICE("Device"), PASSGATE("PassGate"), PC("Your PC");
+    THREAT("Threat"), WEB("Website"), APP("App"), FILE("File"), PRIVACY("Privacy"), DEVICE("Device"), PASSGATE("PassGate"), PC("Your PC"), CALL("Call");
     companion object { fun of(s: String?) = entries.firstOrNull { it.name == s } ?: DEVICE }
 }
 

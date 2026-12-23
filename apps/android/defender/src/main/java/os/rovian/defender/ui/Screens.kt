@@ -438,12 +438,17 @@ fun ListsCard(s: DefenderState) {
 // ------------------------------------------------------------------ privacy
 
 @Composable
-fun PrivacyScreen(s: DefenderState, onScan: () -> Unit) {
+fun PrivacyScreen(s: DefenderState, onScan: () -> Unit, tick: Int = 0) {
     val c = LocalGlass.current
     val ctx = LocalContext.current
     val r = s.scan
     ScreenColumn {
-        Header("Privacy", "Which apps can reach what's sensitive")
+        Header("Privacy", "Your screen, your calls, and which apps can reach what's sensitive")
+        Spacer(Modifier.height(14.dp))
+        PrivacyScreenCard(tick)
+        Spacer(Modifier.height(12.dp))
+        CallGuardCard(s, tick)
+        SectionTitle("App access")
         if (r == null) {
             Spacer(Modifier.height(16.dp))
             GlassCard(Modifier.fillMaxWidth()) {

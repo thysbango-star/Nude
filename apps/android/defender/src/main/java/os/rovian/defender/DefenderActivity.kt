@@ -58,6 +58,8 @@ class DefenderActivity : ComponentActivity() {
     private val sharedText = mutableStateOf<String?>(null)
     private val sharedFile = mutableStateOf<Uri?>(null)
     private val startTab = mutableStateOf(0)
+    /** Bumped on resume, so the Privacy Screen and Call Guard cards re-read what Android allowed while you were away. */
+    private val shieldTick = mutableStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,12 +83,20 @@ class DefenderActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        state.importStoppedCalls()
+        shieldTick.value++
         if (state.pc.pc != null) lifecycleScope.launch { state.pc.refresh() }
     }
 
     private fun handle(i: Intent?) {
         if (i == null) return
         if (i.getStringExtra("tab") == "activity") startTab.value = 4
+        if (i.getStringExtra("tab") == "privacy") startTab.value = 3
+        // Used only by the CI emulator test, to reach states without tapping through Android's own screens.
+        if (i.getBooleanExtra("ci_privacy", false)) os.rovian.defender.privacy.PrivacyScreen.set(this, true)
+        if (i.getBooleanExtra("ci_privacy_off", false)) os.rovian.defender.privacy.PrivacyScreen.set(this, false)
+        if (i.getBooleanExtra("ci_tilt", false)) runCatching { startService(Intent(this, os.rovian.defender.privacy.PrivacyScreenService::class.java).setAction(os.rovian.defender.privacy.PrivacyScreen.ACTION_TILT_DEMO)) }
+        i.getStringExtra("ci_level")?.let { os.rovian.defender.calls.CallGuardPrefs(this).level = os.rovian.defender.calls.GuardLevel.of(it) }
         if (i.action != Intent.ACTION_SEND) return
         val file = if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java) else @Suppress("DEPRECATION") i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
         if (file != null) { sharedFile.value = file; startTab.value = 0 }
@@ -123,7 +133,7 @@ class DefenderActivity : ComponentActivity() {
                     0 -> HomeScreen(state, startScan, { pickFile.launch(arrayOf("*/*")) }, { tab = it }, { settings = true }, { event = it })
                     1 -> AppsScreen(state, startScan) { app = it }
                     2 -> WebScreen(state, sharedText.value, linkPc)
-                    3 -> PrivacyScreen(state, startScan)
+                    3 -> PrivacyScreen(state, startScan, shieldTick.value)
                     else -> ActivityScreen(state) { event = it }
                 }
             }
