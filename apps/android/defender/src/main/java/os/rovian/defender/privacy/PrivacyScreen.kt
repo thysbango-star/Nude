@@ -102,7 +102,7 @@ class PrivacyScreenService : Service(), SensorEventListener {
 
     // Tilt tracking: the angle the phone has turned about its long axis, against a slowly following baseline.
     private val q = FloatArray(4); private var base: FloatArray? = null
-    private var hidden = false; private var overSince = 0L; private var lastT = 0L
+    private var hidden = false; private var overSince = 0L; private var lastT = 0L; private var demoUntil = 0L
 
     private val screen = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
@@ -124,7 +124,11 @@ class PrivacyScreenService : Service(), SensorEventListener {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == PrivacyScreen.ACTION_STOP) { prefs.enabled = false; stopForegroundCompat(); stopSelf(); return START_NOT_STICKY }
         if (intent?.action == PrivacyScreen.ACTION_TILT_DEMO) {
-            if (overlay != null) { setHidden(true, animate = true); overlay?.postDelayed({ setHidden(false, animate = true) }, 8000) }
+            if (overlay != null) {
+                demoUntil = System.currentTimeMillis() + 8000   // the sensor would otherwise turn it straight back
+                setHidden(true, animate = true)
+                overlay?.postDelayed({ demoUntil = 0L; setHidden(false, animate = true) }, 8000)
+            }
             return START_STICKY
         }
         goForeground()
@@ -223,6 +227,7 @@ class PrivacyScreenService : Service(), SensorEventListener {
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
     override fun onSensorChanged(e: SensorEvent) {
+        if (System.currentTimeMillis() < demoUntil) return
         val now = e.timestamp / 1_000_000L
         val dt = if (lastT == 0L) 0f else ((now - lastT).coerceIn(0, 200)) / 1000f
         lastT = now
