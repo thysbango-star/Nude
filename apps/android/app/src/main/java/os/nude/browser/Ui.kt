@@ -107,7 +107,9 @@ fun BrowserScreen(browser: Browser) {
     val ctx = LocalContext.current
     val activity = ctx as MainActivity
     val tab = browser.active
-    var screen by remember { mutableStateOf(Screen.NONE) }
+    // "ci_nebula" (used by the Android 8 test) opens Nebula straight away so it can be looked at.
+    val ciNebula = (LocalContext.current as? android.app.Activity)?.intent?.getBooleanExtra("ci_nebula", false) == true
+    var screen by remember { mutableStateOf(if (ciNebula) Screen.AI else Screen.NONE) }
     var editing by remember { mutableStateOf(false) }
     var findOpen by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current

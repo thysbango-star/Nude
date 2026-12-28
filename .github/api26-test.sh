@@ -27,4 +27,18 @@ if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt"; then
   echo "CRASH on Android 8:"; grep -A40 "FATAL EXCEPTION" "$OUT/logcat.txt" | head -80; exit 1
 fi
 adb shell pidof "$PKG" > /dev/null || { echo "The app isn't running after restart"; exit 1; }
+tapText() {  # taps the middle of the first element showing this text (via uiautomator)
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" > /dev/null 2>&1 || return 1
+  b=$(grep -o "text=\"$1\"[^>]*bounds=\"\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]\"" "$OUT/ui.xml" | head -1 | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/')
+  [ -n "$b" ] || return 1; set -- $b; adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+}
+if [ "$PKG" = "os.nude.browser" ]; then
+  # Nude: past the welcome, then Nebula opened straight away (ci_nebula), in light and dark.
+  tapText "Continue without an account" && sleep 3
+  adb shell am force-stop "$PKG"; adb shell am start -n "$PKG/.MainActivity" --ez ci_nebula true > /dev/null; shot 8-nebula 8
+  adb shell "cmd uimode night yes" > /dev/null 2>&1; adb shell am force-stop "$PKG"; adb shell am start -n "$PKG/.MainActivity" --ez ci_nebula true > /dev/null; shot 9-nebula-dark 8
+  adb shell "cmd uimode night no" > /dev/null 2>&1
+  adb logcat -d > "$OUT/logcat.txt"
+  if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt"; then echo "CRASH with Nebula open:"; grep -A40 "FATAL EXCEPTION" "$OUT/logcat.txt" | head -80; exit 1; fi
+fi
 echo "OK: no crash on Android 8"
