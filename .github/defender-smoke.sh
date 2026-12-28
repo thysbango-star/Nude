@@ -33,8 +33,9 @@ shot 08-turned-back 1
 # Someone else looking: the shade the camera's second face would bring, shown for a few seconds.
 adb shell am start -W -n $PKG/.DefenderActivity --ez ci_onlooker true
 adb shell input keyevent KEYCODE_HOME
-shot 08b-someone-looking 2
-sleep 7
+shot 08a-filter-facing-you 1
+shot 08b-someone-looking 3
+sleep 6
 shot 08c-looking-gone 1
 adb shell dumpsys media.camera 2>/dev/null | grep -iE "Client|PID|package" | head -20 > $OUT/camera.txt || true
 adb shell am start -W -n $PKG/.DefenderActivity --ez ci_privacy_off true

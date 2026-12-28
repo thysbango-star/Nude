@@ -145,10 +145,14 @@ class PrivacyScreenService : Service(), SensorEventListener {
             return START_STICKY
         }
         if (intent?.action == PrivacyScreen.ACTION_ONLOOKER_DEMO) {
+            // CI only: facing you with the plain filter for 3 s, then someone else looking for 5 s.
             overlay?.let { v ->
-                onlookerDemoUntil = System.currentTimeMillis() + 6000
-                v.removeCallbacks(clearOnlooker); v.setOnlooker(true)
-                v.postDelayed({ onlookerDemoUntil = 0L; v.setOnlooker(false) }, 6000)
+                val now = System.currentTimeMillis()
+                demoUntil = now + 8000; onlookerDemoUntil = now + 8000   // hold the sensor and the camera still meanwhile
+                setHidden(false, animate = false)
+                v.removeCallbacks(clearOnlooker)
+                v.postDelayed({ v.setOnlooker(true) }, 3000)
+                v.postDelayed({ demoUntil = 0L; onlookerDemoUntil = 0L; v.setOnlooker(false) }, 8000)
             }
             return START_STICKY
         }
