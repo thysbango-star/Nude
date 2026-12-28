@@ -138,7 +138,7 @@ class PassGateActivity : FragmentActivity() {
         }
         phase.value = LockPhase.ASKING
         lockMessage.value = null
-        BiometricPrompt(this, mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
+        BiometricPrompt(this, androidx.core.content.ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 phase.value = LockPhase.SUCCESS
                 lifecycleScope.launch {
@@ -178,7 +178,7 @@ class PassGateActivity : FragmentActivity() {
             Unit
         }
         if (BiometricManager.from(this).canAuthenticate(allowed()) != BiometricManager.BIOMETRIC_SUCCESS) { go(); return }
-        BiometricPrompt(this, mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
+        BiometricPrompt(this, androidx.core.content.ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) { go() }
         }).authenticate(BiometricPrompt.PromptInfo.Builder().setTitle("Send your ${login.site} login").setSubtitle("To Nude on ${req.pcName}, for ${req.host}").setAllowedAuthenticators(allowed()).build())
     }

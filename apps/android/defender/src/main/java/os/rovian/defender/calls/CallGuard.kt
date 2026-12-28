@@ -92,10 +92,12 @@ object CallGuard {
     const val TEXT_BACK = "This phone is protected by Rovian Defender, which didn't put your call through. If you know this person, send them a message instead."
 
     /** Whether Android has made Rovian Defender the phone's call screener. */
-    fun isScreener(ctx: Context): Boolean = ctx.getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_CALL_SCREENING) == true
+    // Android 8 and 9 have no call-screening role: only the phone's own dialer app may screen calls there.
+    fun isScreener(ctx: Context): Boolean = Build.VERSION.SDK_INT >= 29 &&
+        ctx.getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_CALL_SCREENING) == true
 
     /** Android's own prompt: "Set Rovian Defender as your default caller ID and spam app?" */
-    fun requestScreener(ctx: Context): Intent? = ctx.getSystemService(RoleManager::class.java)
+    fun requestScreener(ctx: Context): Intent? = if (Build.VERSION.SDK_INT < 29) null else ctx.getSystemService(RoleManager::class.java)
         ?.takeIf { it.isRoleAvailable(RoleManager.ROLE_CALL_SCREENING) }?.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING)
 
     fun canText(ctx: Context) = ContextCompat.checkSelfPermission(ctx, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED

@@ -154,7 +154,7 @@ class AutofillUnlockActivity : FragmentActivity() {
         val allowed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
             else BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
         if (BiometricManager.from(this).canAuthenticate(allowed) != BiometricManager.BIOMETRIC_SUCCESS) { finish(); return }
-        BiometricPrompt(this, mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
+        BiometricPrompt(this, androidx.core.content.ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 val vault = Vault(applicationContext)
                 val matches = vault.logins.filter { it.matches(domain) }
