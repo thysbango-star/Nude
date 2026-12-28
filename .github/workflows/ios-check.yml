@@ -5,7 +5,7 @@ name: iPhone check
 
 on:
   push:
-    branches: [ios-meditate]
+    branches: [ios-meditate, nebula36]
   workflow_dispatch:
 
 jobs:
