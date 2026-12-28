@@ -57,6 +57,9 @@ class Tab(val id: Int, val isPrivate: Boolean) {
     val bypass = mutableSetOf<String>()
 }
 
+/** What you long-pressed on a page: a picture (its address) or a link. */
+data class LongPress(val image: String?, val link: String?, val tab: Tab)
+
 data class PendingDownload(val url: String, val filename: String, val mime: String?, val userAgent: String, val verdict: Security.DownloadVerdict)
 data class PendingPermission(val origin: String, val label: String, val onResult: (Boolean) -> Unit)
 
@@ -65,6 +68,7 @@ class Browser(private val activity: MainActivity, val store: Store) {
     val tabs = mutableStateListOf<Tab>()
     var activeId by mutableIntStateOf(-1)
     var pendingDownload by mutableStateOf<PendingDownload?>(null)
+    var longPress by mutableStateOf<LongPress?>(null)
     var pendingPermission by mutableStateOf<PendingPermission?>(null)
     var customView by mutableStateOf<View?>(null)
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
@@ -192,6 +196,16 @@ class Browser(private val activity: MainActivity, val store: Store) {
         if (!tab.isPrivate) CookieManager.getInstance().setAcceptThirdPartyCookies(wv, store.level == Security.Level.STANDARD)
         wv.webViewClient = NudeWebViewClient(tab)
         wv.webChromeClient = NudeChromeClient(tab)
+        // Long-press a picture or a link: a small menu (Make with The Space, open in a new tab, copy).
+        wv.setOnLongClickListener {
+            val r = wv.hitTestResult
+            val extra = r.extra?.takeIf { it.isNotBlank() }
+            when (r.type) {
+                WebView.HitTestResult.IMAGE_TYPE, WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE -> { if (extra != null) longPress = LongPress(extra, null, tab); extra != null }
+                WebView.HitTestResult.SRC_ANCHOR_TYPE -> { if (extra != null) longPress = LongPress(null, extra, tab); extra != null }
+                else -> false
+            }
+        }
         wv.setDownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
             val name = URLUtil.guessFileName(url, contentDisposition, mimeType)
             val source = tab.url.takeIf { it.startsWith("http") }?.let { Security.analyze(it, store.level) }
@@ -269,6 +283,22 @@ class Browser(private val activity: MainActivity, val store: Store) {
             if (runCatching { tab.launchUrl(activity, uri) }.isSuccess) return
         }
         newTab(url)
+    }
+
+    /** Long-press → Make with The Space: fetches the picture and hands it over, or offers The Space if it's missing. */
+    fun makeWithSpace(lp: LongPress) {
+        val src = lp.image ?: return
+        if (!Space.installed(activity)) { newTab(Space.DOWNLOAD); toast = "Get The Space, then long-press the picture again"; return }
+        toast = "Opening The Space…"
+        activity.lifecycleScope.launch {
+            val ua = lp.tab.webView?.settings?.userAgentString ?: ""
+            val pic = Space.fetch(activity, src, lp.tab.url, ua, lp.tab.isPrivate)
+            toast = when {
+                pic == null -> "That picture couldn't be handed to The Space."
+                !Space.send(activity, pic) -> "The Space didn't open."
+                else -> null
+            }
+        }
     }
 
     /** Finishes Continue with Meditate; closes the Meditate tab it happened in. */

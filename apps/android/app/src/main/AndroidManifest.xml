@@ -16,6 +16,8 @@
         <intent>
             <action android:name="android.support.customtabs.action.CustomTabsService" />
         </intent>
+        <!-- The Space: long-press a picture, then Make with The Space. -->
+        <package android:name="com.rovian.space" />
     </queries>
 
     <application
@@ -63,5 +65,12 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/nude_files" />
+        </provider>
     </application>
 </manifest>

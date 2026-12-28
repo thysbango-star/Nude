@@ -188,6 +188,31 @@ fun BrowserScreen(browser: Browser) {
                 dismissButton = { TextButton({ browser.pendingDownload = null; browser.startDownload(d.url, d.filename, d.mime, d.userAgent) }) { Text("Download anyway") } },
             )
         }
+        browser.longPress?.let { lp ->
+            val close = { browser.longPress = null }
+            val clip = androidx.compose.ui.platform.LocalClipboardManager.current
+            val address = lp.image ?: lp.link.orEmpty()
+            AlertDialog(
+                onDismissRequest = close,
+                title = { Text(if (lp.image != null) "Picture" else "Link", fontWeight = FontWeight.SemiBold) },
+                text = {
+                    Column {
+                        Text(Omnibox.host(address).ifBlank { address.take(60) }, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, maxLines = 1)
+                        Spacer(Modifier.height(10.dp))
+                        if (lp.image != null) TextButton({ close(); browser.makeWithSpace(lp) }, Modifier.fillMaxWidth()) {
+                            Text("Make with The Space", Modifier.fillMaxWidth(), fontWeight = FontWeight.SemiBold)
+                        }
+                        TextButton({ close(); browser.newTab(address, isPrivate = lp.tab.isPrivate) }, Modifier.fillMaxWidth()) {
+                            Text(if (lp.image != null) "Open picture in a new tab" else "Open in a new tab", Modifier.fillMaxWidth())
+                        }
+                        TextButton({ close(); clip.setText(androidx.compose.ui.text.AnnotatedString(address)); browser.toast = "Copied" }, Modifier.fillMaxWidth()) {
+                            Text(if (lp.image != null) "Copy picture address" else "Copy link", Modifier.fillMaxWidth())
+                        }
+                    }
+                },
+                confirmButton = { TextButton(close) { Text("Close") } },
+            )
+        }
         browser.pendingPermission?.let { p ->
             AlertDialog(
                 onDismissRequest = { p.onResult(false); browser.pendingPermission = null },
