@@ -278,17 +278,17 @@ private fun NebulaPanel(browser: Browser, onDismiss: () -> Unit) {
         Column(Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 12.dp)) {
             // Header: mode, the three sections, close.
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(44.dp).clip(CircleShape).background(chip).clickable { nextMode() }, contentAlignment = Alignment.Center) {
+                Box(Modifier.size(42.dp).clip(CircleShape).background(chip).clickable { nextMode() }, contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.Menu, "Mode: $modeName", tint = ink, modifier = Modifier.size(20.dp))
                 }
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    Row(Modifier.clip(RoundedCornerShape(22.dp)).background(glassFill).border(1.dp, glassEdge, RoundedCornerShape(22.dp)).padding(4.dp)) {
+                Box(Modifier.weight(1f).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+                    Row(Modifier.wrapContentWidth(unbounded = true).clip(RoundedCornerShape(22.dp)).background(glassFill).border(1.dp, glassEdge, RoundedCornerShape(22.dp)).padding(4.dp)) {
                         listOf(NebulaSection.ASK, NebulaSection.CHATS, NebulaSection.SPACES).forEach { s ->
                             val on = s == section
                             val lens by animateFloatAsState(if (on) 1f else 0f, tween(260), label = "seg")
                             Box(Modifier.clip(RoundedCornerShape(18.dp)).background(ink.copy(alpha = (if (dark) 0.14f else 0.07f) * lens)).clickable { section = s }
-                                .padding(horizontal = 14.dp, vertical = 8.dp)) {
-                                Text(s.label, color = if (on) ink else sub, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                                .padding(horizontal = 12.dp, vertical = 8.dp)) {
+                                Text(s.label, color = if (on) ink else sub, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1, softWrap = false)
                             }
                         }
                     }
@@ -298,7 +298,7 @@ private fun NebulaPanel(browser: Browser, onDismiss: () -> Unit) {
                         Icon(Icons.Default.Edit, "New conversation", tint = sub, modifier = Modifier.size(19.dp))
                     }
                 }
-                Box(Modifier.size(44.dp).clip(CircleShape).background(chip).clickable(onClick = onDismiss), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(42.dp).clip(CircleShape).background(chip).clickable(onClick = onDismiss), contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.Close, "Close Nebula", tint = sub, modifier = Modifier.size(18.dp))
                 }
             }
