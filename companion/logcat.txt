@@ -1,0 +1,364 @@
+--------- beginning of main
+12-28 07:23:39.566  5859  5859 I dex2oat : dex2oat took 4.232s (6.360s cpu) (threads: 2) arena alloc=36KB (37264B) java alloc=8MB (9038864B) native alloc=16MB (17450800B) free=2MB (2996432B) swap=16MB (16777216B)
+12-28 07:23:39.602  1516  1707 D installd: Applied hard quotas for 10080
+12-28 07:23:39.603  1623  1623 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@735f49f)
+12-28 07:23:39.604  1623  1657 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@735f49f)
+12-28 07:23:39.608  1516  1707 E         : Couldn't opendir /data/app/vmdl1798117851.tmp: No such file or directory
+12-28 07:23:39.608  1516  1707 E installd: Failed to delete /data/app/vmdl1798117851.tmp: No such file or directory
+12-28 07:23:39.616  1623  1727 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-28 07:23:39.645  1771  5866 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:os.nude.companion flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-28 07:23:39.649  1939  1939 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 07:23:39.650  1939  1939 D ImsResolver: maybeAddedImsService, packageName: os.nude.companion
+12-28 07:23:39.650  1939  1939 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-28 07:23:39.655  2159  2670 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-28 07:23:39.658  1771  5866 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:os.nude.companion flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-28 07:23:39.674  2159  5867 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-28 07:23:39.674  2159  5867 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
+12-28 07:23:39.674  2159  5867 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:os.nude.companion flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-28 07:23:39.686  2159  5882 I FontLog : Package os.nude.companion has no metadata [CONTEXT service_id=132 ]
+12-28 07:23:39.761  2159  5867 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://3xJC9RRarhhCAz_fM9l_PrG02dIslFMctHsSGJb6lJvlM1WwBCovl3bPtVrb0eSL4lNiWsVhQMUsGIoIWKB2Wg==@os.nude.companion/ was not found. Marking affiliation data as stale...
+12-28 07:23:39.835  2159  3263 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-28 07:23:39.855  2159  2670 I zygote64: Deoptimizing void com.google.android.gms.common.api.internal.BasePendingResult.c(rll) due to JIT inline cache
+12-28 07:23:39.856  2159  2894 W Icing   : No valid account for uploading user actions
+12-28 07:23:39.878  2159  3132 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-28 07:23:39.943  2159  2894 I Icing   : Usage reports ok 4, Failed Usage reports 0, indexed 0, rejected 0
+12-28 07:23:39.944  2159  2894 W Icing   : No valid account for uploading user actions
+12-28 07:23:39.950  2159  2894 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-28 07:23:40.945  2159  2894 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 07:23:40.974  2159  2894 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-28 07:23:40.977  2159  2894 I Icing   : Indexing done com.google.android.gms-apps
+12-28 07:23:40.980  2159  2894 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-28 07:23:42.728  5890  5890 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:23:42.753  5890  5890 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 07:23:42.765  5890  5890 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 07:23:42.766  5890  5890 W Monkey  : args: [-p, os.nude.companion, -c, android.intent.category.LAUNCHER, 1]
+12-28 07:23:42.766  5890  5890 W Monkey  :  arg: "-p"
+12-28 07:23:42.766  5890  5890 W Monkey  :  arg: "os.nude.companion"
+12-28 07:23:42.766  5890  5890 W Monkey  :  arg: "-c"
+12-28 07:23:42.766  5890  5890 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-28 07:23:42.766  5890  5890 W Monkey  :  arg: "1"
+12-28 07:23:42.767  5890  5890 W Monkey  : data="os.nude.companion"
+12-28 07:23:42.767  5890  5890 W Monkey  : data="android.intent.category.LAUNCHER"
+--------- beginning of system
+12-28 07:23:42.773  1623  1660 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{4e3fd74 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{804729d 5890 (unknown name)/2000/u-1 remote:e7f486}: process gone or crashing
+12-28 07:23:42.785  1623  2009 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=os.nude.companion/.CompanionActivity} from uid 2000
+12-28 07:23:42.786  1623  2009 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-28 07:23:42.786  1623  2009 W Binder  : java.lang.Throwable
+12-28 07:23:42.786  1623  2009 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-28 07:23:42.786  1623  2009 W Binder  : 	at android.app.IActivityController$Stub$Proxy.activityStarting(IActivityController.java:172)
+12-28 07:23:42.786  1623  2009 W Binder  : 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:445)
+12-28 07:23:42.786  1623  2009 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
+12-28 07:23:42.786  1623  2009 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityMayWait(ActivityStarter.java:827)
+12-28 07:23:42.786  1623  2009 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivityAsUser(ActivityManagerService.java:4497)
+12-28 07:23:42.786  1623  2009 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivity(ActivityManagerService.java:4464)
+12-28 07:23:42.786  1623  2009 W Binder  : 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:121)
+12-28 07:23:42.786  1623  2009 W Binder  : 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+12-28 07:23:42.786  1623  2009 W Binder  : 	at android.os.Binder.execTransact(Binder.java:674)
+12-28 07:23:42.801  5890  5890 I Monkey  : Events injected: 1
+12-28 07:23:42.801  5900  5900 I zygote64: Late-enabling -Xcheck:jni
+12-28 07:23:42.805  5900  5900 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 07:23:42.806  1623  3697 I ActivityManager: Start proc 5900:os.nude.companion/u0a80 for activity os.nude.companion/.CompanionActivity
+12-28 07:23:42.809  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:23:42.811  5890  5890 I Monkey  : ## Network stats: elapsed time=17ms (0ms mobile, 0ms wifi, 17ms not connected)
+12-28 07:23:42.812  5890  5890 I com.android.commands.monkey: System.exit called, status: 0
+12-28 07:23:42.812  5890  5890 I AndroidRuntime: VM exiting with result code 0.
+12-28 07:23:42.828  5807  5828 D EGL_emulation: eglMakeCurrent: 0x76870a8a7a60: ver 3 0 (tinfo 0x7686fe36ac40)
+12-28 07:23:42.830  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:23:42.831  1623  2009 D         : HostConnection::get() New Host Connection established 0x768700e55aa0, tid 2009
+12-28 07:23:42.887  1402  1720 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 07:23:42.887  5900  5921 D OpenGLRenderer: HWUI GL Pipeline
+12-28 07:23:42.992  5900  5900 W zygote64: Class androidx.compose.runtime.snapshots.SnapshotStateList failed lock verification and will run slower.
+12-28 07:23:42.992  5900  5900 W zygote64: Common causes for lock verification issues are non-optimized dex code
+12-28 07:23:42.992  5900  5900 W zygote64: and incorrect proguard optimizations.
+12-28 07:23:43.102  5900  5905 I zygote64: Do partial code cache collection, code=30KB, data=26KB
+12-28 07:23:43.103  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:23:43.103  5900  5905 I zygote64: After code cache collection, code=30KB, data=26KB
+12-28 07:23:43.103  5900  5905 I zygote64: Increasing code cache capacity to 128KB
+12-28 07:23:43.105  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:23:43.106  5900  5921 D         : HostConnection::get() New Host Connection established 0x768700e39180, tid 5921
+12-28 07:23:43.107  5900  5921 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 07:23:43.107  5900  5921 D OpenGLRenderer: Swap behavior 1
+12-28 07:23:43.107  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:23:43.108  5900  5921 D EGL_emulation: eglCreateContext: 0x768700e3caa0: maj 3 min 0 rcv 3
+12-28 07:23:43.111  5900  5921 D EGL_emulation: eglMakeCurrent: 0x768700e3caa0: ver 3 0 (tinfo 0x768700e0d5c0)
+12-28 07:23:43.126  2159  5867 I Vision  : Requesting optional module download of ocr.
+12-28 07:23:43.126  2159  5867 I Vision  : Checking for download completion for 253058 -- ocr
+12-28 07:23:43.177  5900  5921 D EGL_emulation: eglMakeCurrent: 0x768700e3caa0: ver 3 0 (tinfo 0x768700e0d5c0)
+12-28 07:23:43.641  1623  1672 I ActivityManager: Displayed os.nude.companion/.CompanionActivity: +845ms
+12-28 07:23:43.655  1623  5432 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 07:23:43.655  1623  5432 D OpenGLRenderer: Swap behavior 1
+12-28 07:23:43.656  1623  5432 D EGL_emulation: eglCreateContext: 0x7686e94301a0: maj 3 min 0 rcv 3
+12-28 07:23:43.657  1623  5432 D EGL_emulation: eglMakeCurrent: 0x7686e94301a0: ver 3 0 (tinfo 0x7686f1364ce0)
+12-28 07:23:43.739  5900  5905 I zygote64: Do partial code cache collection, code=61KB, data=53KB
+12-28 07:23:43.740  5900  5905 I zygote64: After code cache collection, code=61KB, data=53KB
+12-28 07:23:43.740  5900  5905 I zygote64: Increasing code cache capacity to 256KB
+12-28 07:23:43.978  5900  5905 I zygote64: Do full code cache collection, code=124KB, data=105KB
+12-28 07:23:43.978  5900  5905 I zygote64: After code cache collection, code=103KB, data=69KB
+12-28 07:23:44.266  5900  5905 I zygote64: Do partial code cache collection, code=115KB, data=108KB
+12-28 07:23:44.266  5900  5905 I zygote64: After code cache collection, code=115KB, data=108KB
+12-28 07:23:44.266  5900  5905 I zygote64: Increasing code cache capacity to 512KB
+12-28 07:23:44.833  5900  5905 I zygote64: Do full code cache collection, code=250KB, data=192KB
+12-28 07:23:44.834  5900  5905 I zygote64: After code cache collection, code=250KB, data=166KB
+12-28 07:23:45.003  5900  5905 I zygote64: Do partial code cache collection, code=250KB, data=174KB
+12-28 07:23:45.003  5900  5905 I zygote64: After code cache collection, code=250KB, data=174KB
+12-28 07:23:45.003  5900  5905 I zygote64: Increasing code cache capacity to 1024KB
+12-28 07:23:46.260  5900  5905 I zygote64: Compiler allocated 6MB to compile void android.view.ViewRootImpl.performTraversals()
+12-28 07:23:46.292  1623  1768 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 07:23:48.545  5900  5905 I zygote64: Do full code cache collection, code=499KB, data=332KB
+12-28 07:23:48.545  5900  5905 I zygote64: After code cache collection, code=497KB, data=321KB
+12-28 07:23:48.657  5900  5926 D ProfileInstaller: Installing profile for os.nude.companion
+12-28 07:23:48.902  1623  1657 E memtrack: Couldn't load memtrack module
+12-28 07:23:48.902  1623  1657 W android.os.Debug: failed to get memory consumption info: -1
+12-28 07:23:49.034  5900  5905 I zygote64: Do partial code cache collection, code=497KB, data=325KB
+12-28 07:23:49.034  5900  5905 I zygote64: After code cache collection, code=497KB, data=325KB
+12-28 07:23:49.034  5900  5905 I zygote64: Increasing code cache capacity to 2MB
+12-28 07:23:53.128  1623  1657 E memtrack: Couldn't load memtrack module
+12-28 07:23:53.128  1623  1657 W android.os.Debug: failed to get memory consumption info: -1
+12-28 07:23:53.134  2159  5927 I Vision  : Requesting optional module download of ocr.
+12-28 07:23:53.135  2159  5927 I Vision  : Checking for download completion for 263066 -- ocr
+12-28 07:23:54.848  1402  1959 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 07:23:54.854  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:23:54.855  5930  5930 D         : HostConnection::get() New Host Connection established 0x70d671c2f780, tid 5930
+12-28 07:23:55.006  5933  5933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:23:55.027  5933  5933 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 07:23:55.035  5933  5933 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 07:23:55.038  5933  5933 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1500.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=254967, downTime=254967, deviceId=0, source=0x1002 }
+12-28 07:23:55.039  1623  1726 I InputDispatcher: Dropping event because there is no touchable window at (540, 1500).
+12-28 07:23:55.039  1623  2046 W InputManager: Input event injection from pid 5933 failed.
+12-28 07:23:55.039  5933  5933 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1500.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=254967, downTime=254967, deviceId=0, source=0x1002 }
+12-28 07:23:55.040  1623  2046 W InputManager: Input event injection from pid 5933 failed.
+12-28 07:23:55.040  5933  5933 D AndroidRuntime: Shutting down VM
+12-28 07:23:59.075  1402  1959 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 07:23:59.079  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:23:59.080  5945  5945 D         : HostConnection::get() New Host Connection established 0x754edaa2f780, tid 5945
+12-28 07:23:59.235  5948  5948 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:23:59.260  5948  5948 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 07:23:59.268  5948  5948 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 07:23:59.269  5948  5948 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=259200, downTime=259200, deviceId=-1, source=0x101 }
+12-28 07:23:59.276  5948  5948 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=259200, downTime=259200, deviceId=-1, source=0x101 }
+12-28 07:23:59.276  1623  1661 D AutofillManagerService: onBackKeyPressed()
+12-28 07:23:59.281  5948  5948 D AndroidRuntime: Shutting down VM
+12-28 07:23:59.282  1623  1657 E memtrack: Couldn't load memtrack module
+12-28 07:23:59.282  1623  1657 W android.os.Debug: failed to get memory consumption info: -1
+12-28 07:23:59.310  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:23:59.311  1392  1392 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-28 07:23:59.312  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:23:59.328  5807  5828 D EGL_emulation: eglMakeCurrent: 0x76870a8a7a60: ver 3 0 (tinfo 0x7686fe36ac40)
+12-28 07:23:59.355  5900  5921 D EGL_emulation: eglMakeCurrent: 0x768700e3caa0: ver 3 0 (tinfo 0x768700e0d5c0)
+12-28 07:23:59.359  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:00.099  1623  1660 I ActivityManager: Killing 4433:com.google.android.youtube/u0a76 (adj 906): empty #17
+12-28 07:24:00.139  1623  3697 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=9, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ], android.os.BinderProxy@a91e92b)
+12-28 07:24:00.141  1623  1749 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ LISTEN id=9, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND] ]
+12-28 07:24:02.321  1402  1959 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 07:24:02.328  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:02.329  5961  5961 D         : HostConnection::get() New Host Connection established 0x775a5842f780, tid 5961
+12-28 07:24:02.492  5964  5964 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:24:02.516  5964  5964 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 07:24:02.526  5964  5964 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 07:24:02.527  5964  5964 W Monkey  : args: [-p, os.nude.companion, -c, android.intent.category.LAUNCHER, 1]
+12-28 07:24:02.527  5964  5964 W Monkey  :  arg: "-p"
+12-28 07:24:02.527  5964  5964 W Monkey  :  arg: "os.nude.companion"
+12-28 07:24:02.527  5964  5964 W Monkey  :  arg: "-c"
+12-28 07:24:02.527  5964  5964 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-28 07:24:02.527  5964  5964 W Monkey  :  arg: "1"
+12-28 07:24:02.527  5964  5964 W Monkey  : data="os.nude.companion"
+12-28 07:24:02.527  5964  5964 W Monkey  : data="android.intent.category.LAUNCHER"
+12-28 07:24:02.535  1623  1660 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{1689746 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{dc3ed07 5964 (unknown name)/2000/u-1 remote:76d9188}: process gone or crashing
+12-28 07:24:02.547  1623  4081 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=os.nude.companion/.CompanionActivity} from uid 2000
+12-28 07:24:02.547  1623  4081 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-28 07:24:02.547  1623  4081 W Binder  : java.lang.Throwable
+12-28 07:24:02.547  1623  4081 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-28 07:24:02.547  1623  4081 W Binder  : 	at android.app.IActivityController$Stub$Proxy.activityStarting(IActivityController.java:172)
+12-28 07:24:02.547  1623  4081 W Binder  : 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:445)
+12-28 07:24:02.547  1623  4081 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
+12-28 07:24:02.547  1623  4081 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityMayWait(ActivityStarter.java:827)
+12-28 07:24:02.547  1623  4081 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivityAsUser(ActivityManagerService.java:4497)
+12-28 07:24:02.547  1623  4081 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivity(ActivityManagerService.java:4464)
+12-28 07:24:02.547  1623  4081 W Binder  : 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:121)
+12-28 07:24:02.547  1623  4081 W Binder  : 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+12-28 07:24:02.547  1623  4081 W Binder  : 	at android.os.Binder.execTransact(Binder.java:674)
+12-28 07:24:02.553  5964  5964 I Monkey  : Events injected: 1
+12-28 07:24:02.576  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:02.580  5964  5964 I Monkey  : ## Network stats: elapsed time=25ms (0ms mobile, 0ms wifi, 25ms not connected)
+12-28 07:24:02.581  5964  5964 I com.android.commands.monkey: System.exit called, status: 0
+12-28 07:24:02.581  5964  5964 I AndroidRuntime: VM exiting with result code 0.
+12-28 07:24:02.593  5807  5828 D EGL_emulation: eglMakeCurrent: 0x76870a8a7a60: ver 3 0 (tinfo 0x7686fe36ac40)
+12-28 07:24:02.595  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:02.600  1818  1833 D         : HostConnection::get() New Host Connection established 0x7686fe611aa0, tid 1833
+12-28 07:24:02.623  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:02.624  1392  1392 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-28 07:24:02.625  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:02.636  5900  5921 D EGL_emulation: eglMakeCurrent: 0x768700e3caa0: ver 3 0 (tinfo 0x768700e0d5c0)
+12-28 07:24:02.645  1623  1672 I ActivityManager: Displayed os.nude.companion/.CompanionActivity: +89ms
+12-28 07:24:03.127  2159  5787 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-28 07:24:03.127  2159  5787 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-28 07:24:03.129  2159  5787 I ChmraDebugLogger: [52] null
+12-28 07:24:03.129  2159  5787 W ChimeraConfigService: Retry attempt was throttled.
+12-28 07:24:03.139  2159  5787 I Vision  : Requesting optional module download of ocr.
+12-28 07:24:03.139  2159  5787 I Vision  : Checking for download completion for 273071 -- ocr
+12-28 07:24:03.328  1623  5432 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 07:24:03.328  1623  5432 D OpenGLRenderer: Swap behavior 1
+12-28 07:24:03.329  1623  5432 D EGL_emulation: eglCreateContext: 0x7686e94301a0: maj 3 min 0 rcv 3
+12-28 07:24:03.330  1623  5432 D EGL_emulation: eglMakeCurrent: 0x7686e94301a0: ver 3 0 (tinfo 0x7686f1364ce0)
+12-28 07:24:03.790  1623  1768 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 07:24:07.610  1402  1959 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 07:24:07.615  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:07.616  5978  5978 D         : HostConnection::get() New Host Connection established 0x7d6c7e02f780, tid 5978
+12-28 07:24:07.715  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:07.719  1623  1661 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-28 07:24:07.737  1623  1727 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-28 07:24:07.737  1623  1727 I InputReader: Device reconfigured: id=0, name='qwerty2', size 320x640, orientation 1, mode 1, display id 0
+12-28 07:24:07.737  1623  1727 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-28 07:24:07.738  1623  1727 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-28 07:24:07.738  1623  1661 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w640dp h296dp 160dpi nrml long land finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 640, 320) s.16}
+12-28 07:24:07.756  1623  1661 I ActivityManager: Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w640dp h296dp 160dpi nrml long land finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 640, 320) s.16} for displayId=0
+12-28 07:24:07.780  1818  1818 D StatusBar: disable<e i a s b h r c s q >
+12-28 07:24:07.780  1623  1657 E memtrack: Couldn't load memtrack module
+12-28 07:24:07.780  1623  1657 W android.os.Debug: failed to get memory consumption info: -1
+12-28 07:24:07.797  5900  5921 D EGL_emulation: eglMakeCurrent: 0x768700e3caa0: ver 3 0 (tinfo 0x768700e0d5c0)
+12-28 07:24:07.800  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:07.803  1818  1825 I zygote64: Do partial code cache collection, code=231KB, data=161KB
+12-28 07:24:07.803  1818  1825 I zygote64: After code cache collection, code=231KB, data=161KB
+12-28 07:24:07.803  1818  1825 I zygote64: Increasing code cache capacity to 1024KB
+12-28 07:24:07.805  5900  5921 D EGL_emulation: eglMakeCurrent: 0x768700e3caa0: ver 3 0 (tinfo 0x768700e0d5c0)
+12-28 07:24:07.809  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:07.819  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:07.824  1818  2124 D EGL_emulation: eglMakeCurrent: 0x7686fe7744e0: ver 3 0 (tinfo 0x7686fe783040)
+12-28 07:24:07.828  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 65536
+12-28 07:24:07.831  1818  2124 D EGL_emulation: eglMakeCurrent: 0x7686fe7744e0: ver 3 0 (tinfo 0x7686fe783040)
+12-28 07:24:07.833  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 65536
+12-28 07:24:07.838  1623  1709 I WindowManager: Screen frozen for +124ms due to Window{b50b055 u0 StatusBar}
+12-28 07:24:07.839  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 65536
+12-28 07:24:09.865  1623  1672 I zygote64: Explicit concurrent copying GC freed 37923(2MB) AllocSpace objects, 20(400KB) LOS objects, 42% free, 7MB/13MB, paused 1.239ms total 16.835ms
+12-28 07:24:12.108  1400  1400 I boot-pipe: done populating /dev/random
+12-28 07:24:12.743  1402  1720 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 07:24:12.747  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:12.750  5995  5995 D         : HostConnection::get() New Host Connection established 0x79688ce2f780, tid 5995
+12-28 07:24:12.859  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:12.864  1623  1661 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-28 07:24:12.881  1623  1727 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-28 07:24:12.881  1623  1727 I InputReader: Device reconfigured: id=0, name='qwerty2', size 320x640, orientation 0, mode 1, display id 0
+12-28 07:24:12.881  1623  1661 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h616dp 160dpi nrml long port finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 320, 640) s.17}
+12-28 07:24:12.882  1623  1661 I ActivityManager: Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h616dp 160dpi nrml long port finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 320, 640) s.17} for displayId=0
+12-28 07:24:12.904  1818  1818 D StatusBar: disable<e i a s b h r c s q >
+12-28 07:24:12.918  5900  5921 D EGL_emulation: eglMakeCurrent: 0x768700e3caa0: ver 3 0 (tinfo 0x768700e0d5c0)
+12-28 07:24:12.922  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:12.926  5900  5921 D EGL_emulation: eglMakeCurrent: 0x768700e3caa0: ver 3 0 (tinfo 0x768700e0d5c0)
+12-28 07:24:12.932  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:12.941  1818  2124 D EGL_emulation: eglMakeCurrent: 0x7686fe7744e0: ver 3 0 (tinfo 0x7686fe783040)
+12-28 07:24:12.942  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:12.944  1623  1657 E memtrack: Couldn't load memtrack module
+12-28 07:24:12.944  1623  1657 W android.os.Debug: failed to get memory consumption info: -1
+12-28 07:24:12.944  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 32768
+12-28 07:24:12.948  1818  2124 D EGL_emulation: eglMakeCurrent: 0x7686fe7744e0: ver 3 0 (tinfo 0x7686fe783040)
+12-28 07:24:12.954  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 32768
+12-28 07:24:12.965  1623  1709 I WindowManager: Screen frozen for +108ms due to Window{b50b055 u0 StatusBar}
+12-28 07:24:12.957  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 32768
+12-28 07:24:13.143  2159  6004 I Vision  : Requesting optional module download of ocr.
+12-28 07:24:13.143  2159  6004 I Vision  : Exceeded maximum feature download tries for ocr
+12-28 07:24:13.143  2159  6004 W Vision  : Request of optional module download of ocr failed.
+12-28 07:24:13.144  2159  6004 I Vision  : Checking for download completion for 283075 -- ocr
+12-28 07:24:14.996  1623  1672 I zygote64: Explicit concurrent copying GC freed 7884(739KB) AllocSpace objects, 3(60KB) LOS objects, 42% free, 7MB/13MB, paused 508us total 16.803ms
+12-28 07:24:16.888  1402  1959 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 07:24:16.893  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:16.893  6008  6008 D         : HostConnection::get() New Host Connection established 0x75179402f780, tid 6008
+12-28 07:24:16.985  1623  2046 I ActivityManager: Force stopping os.nude.companion appid=10080 user=0: from pid 6013
+12-28 07:24:16.985  1623  2046 I ActivityManager: Killing 5900:os.nude.companion/u0a80 (adj 0): stop os.nude.companion
+12-28 07:24:16.986  1623  2046 W ActivityManager: Force removing ActivityRecord{106e1d2 u0 os.nude.companion/.CompanionActivity t17}: app died, no saved state
+12-28 07:24:16.987  1623  2046 I WindowManager: Failed to capture screenshot of Token{32852a3 ActivityRecord{106e1d2 u0 os.nude.companion/.CompanionActivity t17 f}} appWin=Window{7a76382 u0 os.nude.companion/os.nude.companion.CompanionActivity} drawState=4
+12-28 07:24:16.997  1623  1657 E memtrack: Couldn't load memtrack module
+12-28 07:24:16.997  1623  1657 W android.os.Debug: failed to get memory consumption info: -1
+12-28 07:24:16.999  1939  1939 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 07:24:17.021  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:17.028  1623  3712 W InputMethodManagerService: Got RemoteException sending setActive(false) notification to pid 5900 uid 10080
+12-28 07:24:17.044  1623  1672 W ActivityManager: setHasOverlayUi called on unknown pid: 5900
+12-28 07:24:17.023  1392  1392 I chatty  : uid=1000(system) allocator@2.0-s identical 2 lines
+12-28 07:24:17.037  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:17.049  5807  5828 D EGL_emulation: eglMakeCurrent: 0x76870a8a7a60: ver 3 0 (tinfo 0x7686fe36ac40)
+12-28 07:24:17.060  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:17.075  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:17.126  6015  6015 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 07:24:17.150  6015  6015 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 07:24:17.161  6015  6015 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 07:24:17.162  6015  6015 W Monkey  : args: [-p, os.nude.companion, -c, android.intent.category.LAUNCHER, 1]
+12-28 07:24:17.162  6015  6015 W Monkey  :  arg: "-p"
+12-28 07:24:17.162  6015  6015 W Monkey  :  arg: "os.nude.companion"
+12-28 07:24:17.162  6015  6015 W Monkey  :  arg: "-c"
+12-28 07:24:17.162  6015  6015 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-28 07:24:17.162  6015  6015 W Monkey  :  arg: "1"
+12-28 07:24:17.162  6015  6015 W Monkey  : data="os.nude.companion"
+12-28 07:24:17.162  6015  6015 W Monkey  : data="android.intent.category.LAUNCHER"
+12-28 07:24:17.173  1623  1660 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{c47788c u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{9712bd5 6015 (unknown name)/2000/u-1 remote:90043de}: process gone or crashing
+12-28 07:24:17.184  1623  3712 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=os.nude.companion/.CompanionActivity} from uid 2000
+12-28 07:24:17.185  1623  3712 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-28 07:24:17.185  1623  3712 W Binder  : java.lang.Throwable
+12-28 07:24:17.185  1623  3712 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-28 07:24:17.185  1623  3712 W Binder  : 	at android.app.IActivityController$Stub$Proxy.activityStarting(IActivityController.java:172)
+12-28 07:24:17.185  1623  3712 W Binder  : 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:445)
+12-28 07:24:17.185  1623  3712 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
+12-28 07:24:17.185  1623  3712 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityMayWait(ActivityStarter.java:827)
+12-28 07:24:17.185  1623  3712 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivityAsUser(ActivityManagerService.java:4497)
+12-28 07:24:17.185  1623  3712 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivity(ActivityManagerService.java:4464)
+12-28 07:24:17.185  1623  3712 W Binder  : 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:121)
+12-28 07:24:17.185  1623  3712 W Binder  : 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+12-28 07:24:17.185  1623  3712 W Binder  : 	at android.os.Binder.execTransact(Binder.java:674)
+12-28 07:24:17.191  6015  6015 I Monkey  : Events injected: 1
+12-28 07:24:17.198  6025  6025 I zygote64: Late-enabling -Xcheck:jni
+12-28 07:24:17.204  6025  6025 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 07:24:17.204  1623  2046 I ActivityManager: Start proc 6025:os.nude.companion/u0a80 for activity os.nude.companion/.CompanionActivity
+12-28 07:24:17.205  6015  6015 I Monkey  : ## Network stats: elapsed time=9ms (0ms mobile, 0ms wifi, 9ms not connected)
+12-28 07:24:17.208  6015  6015 I com.android.commands.monkey: System.exit called, status: 0
+12-28 07:24:17.208  6015  6015 I AndroidRuntime: VM exiting with result code 0.
+12-28 07:24:17.215  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:17.234  5807  5828 D EGL_emulation: eglMakeCurrent: 0x76870a8a7a60: ver 3 0 (tinfo 0x7686fe36ac40)
+12-28 07:24:17.236  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:17.236  1623  3712 D         : HostConnection::get() New Host Connection established 0x7686efc8a0e0, tid 3712
+12-28 07:24:17.284  1402  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 07:24:17.285  6025  6045 D OpenGLRenderer: HWUI GL Pipeline
+12-28 07:24:17.396  6025  6025 W zygote64: Class androidx.compose.runtime.snapshots.SnapshotStateList failed lock verification and will run slower.
+12-28 07:24:17.396  6025  6025 W zygote64: Common causes for lock verification issues are non-optimized dex code
+12-28 07:24:17.396  6025  6025 W zygote64: and incorrect proguard optimizations.
+12-28 07:24:17.491  6025  6045 D         : HostConnection::get() New Host Connection established 0x76870a8e46a0, tid 6045
+12-28 07:24:17.491  6025  6045 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 07:24:17.491  6025  6045 D OpenGLRenderer: Swap behavior 1
+12-28 07:24:17.492  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:17.492  6025  6045 D EGL_emulation: eglCreateContext: 0x76870a8a76a0: maj 3 min 0 rcv 3
+12-28 07:24:17.493  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:17.493  6025  6045 D EGL_emulation: eglMakeCurrent: 0x76870a8a76a0: ver 3 0 (tinfo 0x7686fe36a880)
+12-28 07:24:17.495  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:17.511  6025  6031 I zygote64: Do partial code cache collection, code=30KB, data=29KB
+12-28 07:24:17.514  6025  6031 I zygote64: After code cache collection, code=30KB, data=29KB
+12-28 07:24:17.514  6025  6031 I zygote64: Increasing code cache capacity to 128KB
+12-28 07:24:17.540  6025  6045 D EGL_emulation: eglMakeCurrent: 0x76870a8a76a0: ver 3 0 (tinfo 0x7686fe36a880)
+12-28 07:24:17.993  1623  1672 I ActivityManager: Displayed os.nude.companion/.CompanionActivity: +798ms
+12-28 07:24:18.060  6025  6031 I zygote64: Do partial code cache collection, code=61KB, data=54KB
+12-28 07:24:18.060  6025  6031 I zygote64: After code cache collection, code=61KB, data=54KB
+12-28 07:24:18.060  6025  6031 I zygote64: Increasing code cache capacity to 256KB
+12-28 07:24:18.204  1623  5432 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 07:24:18.204  1623  5432 D OpenGLRenderer: Swap behavior 1
+12-28 07:24:18.204  1623  5432 D EGL_emulation: eglCreateContext: 0x7686e94301a0: maj 3 min 0 rcv 3
+12-28 07:24:18.205  1623  5432 D EGL_emulation: eglMakeCurrent: 0x7686e94301a0: ver 3 0 (tinfo 0x7686f1364ce0)
+12-28 07:24:18.316  6025  6031 I zygote64: Do full code cache collection, code=123KB, data=104KB
+12-28 07:24:18.317  6025  6031 I zygote64: After code cache collection, code=101KB, data=69KB
+12-28 07:24:18.606  6025  6031 I zygote64: Do partial code cache collection, code=115KB, data=108KB
+12-28 07:24:18.606  6025  6031 I zygote64: After code cache collection, code=115KB, data=108KB
+12-28 07:24:18.606  6025  6031 I zygote64: Increasing code cache capacity to 512KB
+12-28 07:24:19.161  6025  6031 I zygote64: Do full code cache collection, code=250KB, data=192KB
+12-28 07:24:19.161  6025  6031 I zygote64: After code cache collection, code=250KB, data=166KB
+12-28 07:24:19.343  6025  6031 I zygote64: Do partial code cache collection, code=250KB, data=174KB
+12-28 07:24:19.343  6025  6031 I zygote64: After code cache collection, code=250KB, data=174KB
+12-28 07:24:19.343  6025  6031 I zygote64: Increasing code cache capacity to 1024KB
+12-28 07:24:20.598  6025  6031 I zygote64: Compiler allocated 6MB to compile void android.view.ViewRootImpl.performTraversals()
+12-28 07:24:21.500  1623  1768 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 07:24:22.368  6025  6052 D ProfileInstaller: Installing profile for os.nude.companion
+12-28 07:24:22.849  6025  6031 I zygote64: Do full code cache collection, code=499KB, data=332KB
+12-28 07:24:22.850  6025  6031 I zygote64: After code cache collection, code=497KB, data=321KB
+12-28 07:24:23.149  2159  6054 I Vision  : Requesting optional module download of ocr.
+12-28 07:24:23.153  2159  6055 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-28 07:24:23.154  2159  6054 I Vision  : Checking for download completion for 293085 -- ocr
+12-28 07:24:23.358  6025  6031 I zygote64: Do partial code cache collection, code=497KB, data=325KB
+12-28 07:24:23.358  6025  6031 I zygote64: After code cache collection, code=497KB, data=325KB
+12-28 07:24:23.358  6025  6031 I zygote64: Increasing code cache capacity to 2MB
+12-28 07:24:27.241  1402  2031 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 07:24:27.246  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 07:24:27.247  6058  6058 D         : HostConnection::get() New Host Connection established 0x7c8ba1e2f780, tid 6058
