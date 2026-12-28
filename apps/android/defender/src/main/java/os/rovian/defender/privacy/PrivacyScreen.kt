@@ -43,11 +43,12 @@ import kotlin.math.sqrt
  * Privacy Screen: Rovian Defender's take on the Galaxy S26's Privacy Display.
  *
  * Samsung's version is in the screen itself: its pixels only shine forwards. No app can change how pixels shine, so
- * this is the software version. A filter dims the screen and lays fine vertical lines over it, darker towards the
- * edges, so it's hard to read from beside you or at a distance; and when the phone turns away from you (left or
- * right, past the angle you choose), the screen goes black until you turn it back. The filter sits over every app,
- * calls and messages included. Android draws the status bar, notification pop-ups and the lock screen above all
- * apps, so those aren't covered.
+ * this is the software version. A smooth filter dims the screen, darker towards the edges, so it's hard to read from
+ * beside you or at a distance; it never blurs or pixelates. When the front camera sees a second face near your screen
+ * (someone looking on from beside or behind you), the screen darkens further until they've gone. When the phone turns
+ * away from you (left or right, past the angle you choose), the screen goes black until you turn it back. The filter
+ * sits over every app, calls and messages included. Android draws the status bar, notification pop-ups and the lock
+ * screen above all apps, so those aren't covered.
  */
 class PrivacyPrefs(ctx: Context) {
     private val p = ctx.getSharedPreferences("rovian-defender-privacy", Context.MODE_PRIVATE)
@@ -61,6 +62,10 @@ class PrivacyPrefs(ctx: Context) {
     var tiltHide: Boolean
         get() = p.getBoolean("tiltHide", true)
         set(v) = p.edit().putBoolean("tiltHide", v).apply()
+    /** Darken the screen when the front camera sees someone else looking. Works once the camera is allowed. */
+    var watchFaces: Boolean
+        get() = p.getBoolean("watchFaces", true)
+        set(v) = p.edit().putBoolean("watchFaces", v).apply()
     /** Degrees the phone may turn away before the screen goes black. */
     var tiltDegrees: Int
         get() = p.getInt("tiltDegrees", 25)
@@ -73,6 +78,8 @@ object PrivacyScreen {
     const val ACTION_UPDATE = "os.rovian.defender.privacy.UPDATE"
     /** CI only: shows the turned-away state for a few seconds, as if the phone had tilted. */
     const val ACTION_TILT_DEMO = "os.rovian.defender.privacy.TILT_DEMO"
+    /** CI only: shows the someone-is-looking state for a few seconds, as if the camera had seen a second face. */
+    const val ACTION_ONLOOKER_DEMO = "os.rovian.defender.privacy.ONLOOKER_DEMO"
 
     fun canDraw(ctx: Context) = Settings.canDrawOverlays(ctx)
 
@@ -104,11 +111,17 @@ class PrivacyScreenService : Service(), SensorEventListener {
     private val q = FloatArray(4); private var base: FloatArray? = null
     private var hidden = false; private var overSince = 0L; private var lastT = 0L; private var demoUntil = 0L
 
+    // Onlooker watch: the front camera looks for a second face; the screen darkens while someone else is looking.
+    private var watch: OnlookerWatch? = null
+    private var cameraAllowed = false   // whether this service may use the camera (Android 11+ needs the camera type)
+    private var onlookerDemoUntil = 0L
+    private val clearOnlooker = Runnable { overlay?.setOnlooker(false) }
+
     private val screen = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
             when (i.action) {
-                Intent.ACTION_SCREEN_OFF -> { unregisterSensor(); setHidden(false, animate = false) }
-                Intent.ACTION_USER_PRESENT, Intent.ACTION_SCREEN_ON -> { base = null; registerSensor() }
+                Intent.ACTION_SCREEN_OFF -> { unregisterSensor(); stopWatch(); setHidden(false, animate = false) }
+                Intent.ACTION_USER_PRESENT, Intent.ACTION_SCREEN_ON -> { base = null; registerSensor(); startWatch() }
             }
         }
     }
@@ -131,16 +144,26 @@ class PrivacyScreenService : Service(), SensorEventListener {
             }
             return START_STICKY
         }
+        if (intent?.action == PrivacyScreen.ACTION_ONLOOKER_DEMO) {
+            overlay?.let { v ->
+                onlookerDemoUntil = System.currentTimeMillis() + 6000
+                v.removeCallbacks(clearOnlooker); v.setOnlooker(true)
+                v.postDelayed({ onlookerDemoUntil = 0L; v.setOnlooker(false) }, 6000)
+            }
+            return START_STICKY
+        }
         goForeground()
         if (!PrivacyScreen.canDraw(this)) { prefs.enabled = false; stopForegroundCompat(); stopSelf(); return START_NOT_STICKY }
         if (overlay == null) addOverlay() else applyStrength()
         if (prefs.tiltHide) registerSensor() else { unregisterSensor(); setHidden(false, animate = true) }
+        if (prefs.watchFaces) startWatch() else stopWatch()
         PrivacyTile.requestUpdate(this)
         return START_STICKY
     }
 
     override fun onDestroy() {
         unregisterSensor()
+        stopWatch()
         runCatching { unregisterReceiver(screen) }
         overlay?.let { runCatching { wm.removeView(it) } }
         overlay = null
@@ -158,18 +181,58 @@ class PrivacyScreenService : Service(), SensorEventListener {
         val n = Notification.Builder(this, "privacy-screen")
             .setSmallIcon(R.drawable.ic_stat_shield)
             .setContentTitle("Privacy Screen is on")
-            .setContentText(if (prefs.tiltHide) "The screen goes black when it turns away from you." else "Your screen is filtered against people beside you.")
+            .setContentText(when {
+                prefs.watchFaces && hasCamera() -> "The screen darkens when someone else looks at it."
+                prefs.tiltHide -> "The screen goes black when it turns away from you."
+                else -> "Your screen is filtered against people beside you."
+            })
             .setContentIntent(open)
             .addAction(Notification.Action.Builder(Icon.createWithResource(this, R.drawable.ic_stat_shield), "Turn off", stop).build())
             .setOngoing(true)
             .build()
-        if (Build.VERSION.SDK_INT >= 34) startForeground(41, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE) else startForeground(41, n)
+        startForegroundWith(n, camera = prefs.watchFaces && hasCamera())
         val f = IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_USER_PRESENT) }
         runCatching { unregisterReceiver(screen) }
         ContextCompat.registerReceiver(this, screen, f, ContextCompat.RECEIVER_NOT_EXPORTED)
     }
 
     private fun stopForegroundCompat() { runCatching { stopForeground(STOP_FOREGROUND_REMOVE) } }
+
+    private fun hasCamera() = ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+    /**
+     * Android 11 and up only let a service use the camera when it runs as a camera service, and only when it was started
+     * while you were using Defender. If Android refuses that, Privacy Screen still runs, just without the camera.
+     */
+    private fun startForegroundWith(n: Notification, camera: Boolean) {
+        cameraAllowed = false
+        if (camera && Build.VERSION.SDK_INT >= 30) {
+            val types = ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA or (if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0)
+            if (runCatching { startForeground(41, n, types) }.isSuccess) { cameraAllowed = true; return }
+        }
+        if (Build.VERSION.SDK_INT >= 34) startForeground(41, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        else if (Build.VERSION.SDK_INT >= 30) startForeground(41, n, 0)   // no camera type without the camera
+        else startForeground(41, n)
+        cameraAllowed = camera && Build.VERSION.SDK_INT < 30
+    }
+
+    private fun startWatch() {
+        if (!prefs.watchFaces || !cameraAllowed || !hasCamera() || overlay == null) return
+        val w = watch ?: OnlookerWatch(this, ::onOnlooker) { displayDegrees() }.also { watch = it }
+        w.start()
+    }
+
+    private fun stopWatch() { watch?.stop(); watch = null }
+
+    private fun displayDegrees() = when (wm.defaultDisplay.rotation) { Surface.ROTATION_90 -> 90; Surface.ROTATION_180 -> 180; Surface.ROTATION_270 -> 270; else -> 0 }
+
+    /** Someone else is looking: darken at once. Gone: wait a moment, then lighten again. */
+    private fun onOnlooker(seen: Boolean) {
+        val v = overlay ?: return
+        if (System.currentTimeMillis() < onlookerDemoUntil) return
+        v.removeCallbacks(clearOnlooker)
+        if (seen) v.setOnlooker(true) else v.postDelayed(clearOnlooker, 1500)
+    }
 
     private fun addOverlay() {
         val v = PrivacyOverlay(this)
@@ -182,18 +245,16 @@ class PrivacyScreenService : Service(), SensorEventListener {
         ).apply {
             gravity = Gravity.TOP or Gravity.START
             if (Build.VERSION.SDK_INT >= 28) layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-            alpha = prefs.strength.coerceAtMost(MAX_PASSTHROUGH)
+            alpha = MAX_PASSTHROUGH
             title = "Rovian Defender Privacy Screen"
         }
+        v.strength = prefs.strength
         overlay = v; params = p
         wm.addView(v, p)
         v.fadeIn()
     }
 
-    private fun applyStrength() {
-        val p = params ?: return
-        if (!hidden) { p.alpha = prefs.strength.coerceAtMost(MAX_PASSTHROUGH); runCatching { wm.updateViewLayout(overlay, p) } }
-    }
+    private fun applyStrength() { overlay?.strength = prefs.strength }
 
     /**
      * Black when tilted away. While black the overlay is opaque and catches touches (you're not using the phone then);
@@ -207,7 +268,7 @@ class PrivacyScreenService : Service(), SensorEventListener {
             p.alpha = 1f
             p.flags = p.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
         } else {
-            p.alpha = prefs.strength.coerceAtMost(MAX_PASSTHROUGH)
+            p.alpha = MAX_PASSTHROUGH
             p.flags = p.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
         }
         runCatching { wm.updateViewLayout(v, p) }
@@ -281,20 +342,31 @@ class PrivacyScreenService : Service(), SensorEventListener {
 }
 
 /**
- * The filter, drawn as plain Android graphics (it lives in a window over other apps, not in Compose): a dark veil
- * with fine vertical lines, heavier towards the edges, and the black shield when the phone turns away.
+ * The filter, drawn as plain Android graphics (it lives in a window over other apps, not in Compose): a smooth dark
+ * veil, heavier towards the edges; a deeper shade while someone else is looking; and the black shield when the phone
+ * turns away. It never blurs or pixelates what's underneath. The window itself stays at Android's 80% limit so touches
+ * pass through; the strength is drawn here, which lets the shade fade in and out smoothly.
  */
 class PrivacyOverlay(ctx: Context) : View(ctx) {
-    private val veil = Paint().apply { color = Color.BLACK; alpha = 150 }
-    private val line = Paint().apply { color = Color.BLACK; alpha = 235; strokeWidth = 1f * ctx.resources.displayMetrics.density.coerceAtMost(2f) }
+    private val veil = Paint().apply { color = Color.BLACK }
     private val edge = Paint()
+    private val shadePaint = Paint().apply { color = Color.BLACK }
     private val black = Paint().apply { color = Color.BLACK }
-    private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(255, 99, 225, 255); style = Paint.Style.STROKE; strokeWidth = 3f * ctx.resources.displayMetrics.density }
+    private val d = ctx.resources.displayMetrics.density
+    private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(255, 99, 225, 255); style = Paint.Style.STROKE; strokeWidth = 3f * d }
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(220, 243, 247, 255); textSize = 15f * ctx.resources.displayMetrics.scaledDensity; textAlign = Paint.Align.CENTER }
+    private val pill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(255, 12, 20, 44) }
+    private val pillText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(255, 99, 225, 255); textSize = 13f * ctx.resources.displayMetrics.scaledDensity; textAlign = Paint.Align.CENTER }
     private val icon = ContextCompat.getDrawable(ctx, R.drawable.ic_stat_shield)?.mutate()?.apply { setTint(Color.argb(255, 99, 225, 255)) }
     private var shield = 0f   // 0 = filter, 1 = black
+    private var shade = 0f    // 0 = filter, 1 = someone else is looking
     private var anim: ValueAnimator? = null
+    private var shadeAnim: ValueAnimator? = null
     private val ease = PathInterpolator(0.2f, 0f, 0f, 1f)
+
+    /** The filter strength from settings, 0.2 to 0.8. */
+    var strength = 0.5f
+        set(v) { field = v.coerceIn(0.2f, 0.8f); updateEdge(); invalidate() }
 
     init { alpha = 0f }
 
@@ -310,23 +382,48 @@ class PrivacyOverlay(ctx: Context) : View(ctx) {
         }
     }
 
-    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
+    /** Someone else is looking: darken in 0.3 s; lighten again in 0.6 s once they've gone. */
+    fun setOnlooker(on: Boolean) {
+        val target = if (on) 1f else 0f
+        if (shade == target && shadeAnim?.isRunning != true) return
+        shadeAnim?.cancel()
+        shadeAnim = ValueAnimator.ofFloat(shade, target).apply {
+            duration = if (on) 300 else 600; interpolator = ease
+            addUpdateListener { shade = it.animatedValue as Float; invalidate() }
+            start()
+        }
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { updateEdge() }
+
+    private fun updateEdge() {
+        val w = width; val h = height
+        if (w == 0 || h == 0) return
         val r = maxOf(w, h) * 0.75f
-        edge.shader = RadialGradient(w / 2f, h / 2f, r, intArrayOf(Color.TRANSPARENT, Color.TRANSPARENT, Color.argb(170, 0, 0, 0)), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
+        val a = (255 * (strength * 0.95f).coerceAtMost(1f)).toInt()
+        edge.shader = RadialGradient(w / 2f, h / 2f, r, intArrayOf(Color.TRANSPARENT, Color.TRANSPARENT, Color.argb(a, 0, 0, 0)), floatArrayOf(0f, 0.42f, 1f), Shader.TileMode.CLAMP)
     }
 
     override fun onDraw(c: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
         if (shield < 1f) {
+            // A plain dark veil (no lines, no blur): about as dark as the old filter at the same strength.
+            veil.alpha = (255 * strength * 0.81f).toInt().coerceIn(0, 255)
             c.drawRect(0f, 0f, w, h, veil)
-            val step = 3f * resources.displayMetrics.density.coerceAtMost(2f)
-            var x = 0f
-            while (x < w) { c.drawLine(x, 0f, x, h, line); x += step }
-            c.drawRect(0f, 0f, w, h, edge)
+            if (edge.shader != null) c.drawRect(0f, 0f, w, h, edge)
+            if (shade > 0f) {
+                shadePaint.alpha = (255 * shade).toInt()
+                c.drawRect(0f, 0f, w, h, shadePaint)
+                val label = "Someone else is looking"
+                val tw = pillText.measureText(label)
+                val top = 54 * d; val ph = 34 * d
+                pill.alpha = (255 * shade).toInt(); pillText.alpha = (255 * shade).toInt()
+                c.drawRoundRect(w / 2f - tw / 2f - 18 * d, top, w / 2f + tw / 2f + 18 * d, top + ph, ph / 2f, ph / 2f, pill)
+                c.drawText(label, w / 2f, top + ph / 2f - (pillText.descent() + pillText.ascent()) / 2f, pillText)
+            }
         }
         if (shield > 0f) {
             black.alpha = (255 * shield).toInt(); c.drawRect(0f, 0f, w, h, black)
-            val d = resources.displayMetrics.density
             val cx = w / 2f; val cy = h / 2f
             ring.alpha = (255 * shield).toInt(); text.alpha = (220 * shield).toInt()
             c.drawCircle(cx, cy - 12 * d, 34 * d * (0.85f + 0.15f * shield), ring)

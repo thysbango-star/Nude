@@ -95,6 +95,7 @@ class DefenderActivity : ComponentActivity() {
         // Used only by the CI emulator test, to reach states without tapping through Android's own screens.
         if (i.getBooleanExtra("ci_privacy", false)) os.rovian.defender.privacy.PrivacyScreen.set(this, true)
         if (i.getBooleanExtra("ci_privacy_off", false)) os.rovian.defender.privacy.PrivacyScreen.set(this, false)
+        if (i.getBooleanExtra("ci_onlooker", false)) runCatching { startService(Intent(this, os.rovian.defender.privacy.PrivacyScreenService::class.java).setAction(os.rovian.defender.privacy.PrivacyScreen.ACTION_ONLOOKER_DEMO)) }
         if (i.getBooleanExtra("ci_tilt", false)) runCatching { startService(Intent(this, os.rovian.defender.privacy.PrivacyScreenService::class.java).setAction(os.rovian.defender.privacy.PrivacyScreen.ACTION_TILT_DEMO)) }
         i.getStringExtra("ci_level")?.let { os.rovian.defender.calls.CallGuardPrefs(this).level = os.rovian.defender.calls.GuardLevel.of(it) }
         if (i.action != Intent.ACTION_SEND) return

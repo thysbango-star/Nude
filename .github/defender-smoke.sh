@@ -8,6 +8,8 @@ PKG=os.rovian.defender
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
 adb install -r RovianDefender.apk || exit 1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null || true
+# Onlooker watch: the camera permission a person grants in the app (the emulator's front camera shows no faces).
+adb shell pm grant $PKG android.permission.CAMERA 2>/dev/null || true
 adb logcat -c
 adb shell am start -W -n $PKG/.DefenderActivity --es tab privacy
 shot 01-privacy-tab 10
@@ -28,6 +30,13 @@ adb shell input keyevent KEYCODE_HOME
 shot 07-turned-away 2
 sleep 8
 shot 08-turned-back 1
+# Someone else looking: the shade the camera's second face would bring, shown for a few seconds.
+adb shell am start -W -n $PKG/.DefenderActivity --ez ci_onlooker true
+adb shell input keyevent KEYCODE_HOME
+shot 08b-someone-looking 2
+sleep 7
+shot 08c-looking-gone 1
+adb shell dumpsys media.camera 2>/dev/null | grep -iE "Client|PID|package" | head -20 > $OUT/camera.txt || true
 adb shell am start -W -n $PKG/.DefenderActivity --ez ci_privacy_off true
 sleep 2
 # Call Guard: make Defender the call screener (what Android's prompt does), then ring the emulator.
@@ -60,6 +69,7 @@ adb shell am start -W -n $PKG/.DefenderActivity --es tab activity
 shot 11-activity 4
 adb logcat -d > $OUT/logcat.txt
 grep -E "CallGuard" $OUT/logcat.txt > $OUT/callguard.txt || true
+grep -E "PrivacyScreen" $OUT/logcat.txt > $OUT/privacy.txt || true
 grep -E "FATAL EXCEPTION" -A 30 $OUT/logcat.txt > $OUT/crashes.txt || true
 if grep -q "Process: $PKG" $OUT/crashes.txt; then echo "Rovian Defender crashed"; head -60 $OUT/crashes.txt; exit 1; fi
 echo "No crashes."; cat $OUT/callguard.txt

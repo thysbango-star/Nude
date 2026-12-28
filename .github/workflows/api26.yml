@@ -6,7 +6,7 @@ name: Android 8.0 device test
 
 on:
   push:
-    branches: [android8]
+    branches: [android8, defender-onlooker]
   workflow_dispatch:
 
 permissions:

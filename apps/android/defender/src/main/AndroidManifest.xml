@@ -10,13 +10,16 @@
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- Alerts for dangerous apps, files and critical settings (asked for, never assumed). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- To scan the code Nude shows on your PC (asked only when you tap Scan). -->
+    <!-- To scan the code Nude shows on your PC (asked only when you tap Scan), and for Privacy Screen's onlooker watch
+         (asked only when you turn it on). Frames stay on the phone and are never saved. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
     <!-- Privacy Screen: a filter drawn over other apps, kept running by a foreground service with its own notification. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <!-- Call Guard's optional text back to a stopped caller (off until you turn it on; Android asks first). -->
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
@@ -69,7 +72,7 @@
         <service
             android:name=".privacy.PrivacyScreenService"
             android:exported="false"
-            android:foregroundServiceType="specialUse">
+            android:foregroundServiceType="specialUse|camera">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Privacy Screen: a filter over other apps that hides the screen from people beside you, started and stopped by the user." />
