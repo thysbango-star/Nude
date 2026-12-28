@@ -13,10 +13,9 @@ final class MeditateSignIn: NSObject, ASWebAuthenticationPresentationContextProv
     struct Problem: LocalizedError { let message: String; var errorDescription: String? { message } }
     private var session: ASWebAuthenticationSession?
 
-    nonisolated func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
-        MainActor.assumeIsolated {
-            UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first { $0.isKeyWindow } ?? ASPresentationAnchor()
-        }
+    // Apple calls this on the main thread.
+    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).first { $0.isKeyWindow } ?? ASPresentationAnchor()
     }
 
     func signIn() async throws -> MeditateIdentity {
