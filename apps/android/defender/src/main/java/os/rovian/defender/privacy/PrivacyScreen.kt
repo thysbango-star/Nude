@@ -181,7 +181,7 @@ class PrivacyScreenService : Service(), SensorEventListener {
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            if (Build.VERSION.SDK_INT >= 28) layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             alpha = prefs.strength.coerceAtMost(MAX_PASSTHROUGH)
             title = "Rovian Defender Privacy Screen"
         }

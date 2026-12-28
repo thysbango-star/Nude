@@ -188,7 +188,9 @@ fun CallGuardCard(s: DefenderState, tick: Int) {
                 Text("Make Rovian Defender your caller ID and spam app. Android then asks it about each call from a number that isn't in your contacts, before your phone rings. Your contacts always ring.",
                     color = c.ink, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 10.dp))
                 Spacer(Modifier.height(8.dp))
-                GlassButton("Turn on Call Guard", { CallGuard.requestScreener(ctx)?.let { role.launch(it) } })
+                if (android.os.Build.VERSION.SDK_INT >= 29) GlassButton("Turn on Call Guard", { CallGuard.requestScreener(ctx)?.let { role.launch(it) } })
+                else Text("Call Guard needs Android 10 or newer. On this phone only your dialer app can screen calls.",
+                    color = c.muted, fontSize = 12.5.sp, lineHeight = 17.sp)
             }
         }
         Spacer(Modifier.height(12.dp))
