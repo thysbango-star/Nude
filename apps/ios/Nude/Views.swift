@@ -509,6 +509,8 @@ struct WelcomeView: View {
     @State private var password = ""
     @State private var error: String?
     @State private var slide = false
+    @State private var meditateBusy = false
+    @State private var meditate = MeditateSignIn()
     private let words = ["A NEW GENERATION", "PRIVATE BY DESIGN", "MEET NEBULA", "ROVIAN DEFENDER", "MADE FOR YOU"]
 
     var body: some View {
@@ -530,6 +532,25 @@ struct WelcomeView: View {
                     NudeMark(size: 64)
                     Text(signIn ? "Welcome back" : "Welcome to Nude").font(.system(size: 28, weight: .heavy)).foregroundStyle(.white)
                     Text(signIn ? "Sign in to pick up where you left off." : "Create your Nude account so your browser knows you.").font(.subheadline).foregroundStyle(.white.opacity(0.7)).multilineTextAlignment(.center)
+                    // Continue with Meditate: Apple's secure sign-in sheet, where Google sign-in works too.
+                    Button {
+                        meditateBusy = true; error = nil
+                        Task { @MainActor in
+                            do { accounts.signedInMeditate(try await meditate.signIn()) } catch let e { error = e.localizedDescription }
+                            meditateBusy = false
+                        }
+                    } label: {
+                        HStack(spacing: 10) {
+                            if meditateBusy { ProgressView().tint(.white) }
+                            Text("Continue with Meditate").fontWeight(.bold)
+                        }
+                        .foregroundStyle(.white).frame(maxWidth: .infinity).frame(height: 52)
+                        .background(LinearGradient(colors: [nudeClay, Color(red: 0.9, green: 0.33, blue: 0.24)], startPoint: .leading, endPoint: .trailing), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }
+                    .disabled(meditateBusy)
+                    Text("Sign in on Meditate with Google, Lovable or email. Nude keeps only who you are, never a password or token.")
+                        .font(.caption).foregroundStyle(.white.opacity(0.55)).multilineTextAlignment(.center)
+                    Text("Or use an account on this device").font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.7)).padding(.top, 6)
                     if !signIn { field("Your name", text: $name).textContentType(.name) }
                     field("Email", text: $email).textContentType(.emailAddress).keyboardType(.emailAddress).textInputAutocapitalization(.never).autocorrectionDisabled()
                     SecureField("", text: $password, prompt: Text(signIn ? "Password" : "Password (at least 8 characters)").foregroundColor(.white.opacity(0.45)))
@@ -539,7 +560,7 @@ struct WelcomeView: View {
                         error = signIn ? accounts.signIn(email: email, password: password) : accounts.signUp(name: name, email: email, password: password)
                     } label: {
                         Text(signIn ? "Sign in" : "Create account").fontWeight(.bold).foregroundStyle(.white).frame(maxWidth: .infinity).frame(height: 52)
-                            .background(LinearGradient(colors: [nudeClay, Color(red: 0.9, green: 0.33, blue: 0.24)], startPoint: .leading, endPoint: .trailing), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
                     Button(signIn ? "New here? Create an account" : "Already have an account? Sign in") { signIn.toggle(); error = nil }.foregroundStyle(.white.opacity(0.85))
                     Button("Continue without an account") { accounts.continueAsGuest() }.foregroundStyle(.white.opacity(0.6))

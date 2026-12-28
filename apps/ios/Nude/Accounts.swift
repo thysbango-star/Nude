@@ -29,7 +29,7 @@ final class Accounts: ObservableObject {
     init() {
         let id = d.string(forKey: "account.current")
         let recs = Accounts.load(d)
-        let signedIn = recs.first { $0.account.id == id }?.account
+        let signedIn = recs.first { $0.account.id == id }?.account ?? (id?.hasPrefix("meditate:") == true ? Accounts.meditateAccount(d) : nil)
         current = signedIn
         needsWelcome = signedIn == nil && !d.bool(forKey: "account.welcomed")
     }
@@ -72,8 +72,24 @@ final class Accounts: ObservableObject {
         return nil
     }
 
+    /// After Meditate confirmed who you are: a Nude ID that signs in with Meditate (no password on this device).
+    func signedInMeditate(_ i: MeditateIdentity) {
+        let a = Account(id: "meditate:\(i.sub)", name: i.name, email: i.email)
+        d.set(try? JSONEncoder().encode(a), forKey: "account.meditate")
+        setCurrent(a)
+    }
+
+    var isMeditate: Bool { current?.id.hasPrefix("meditate:") == true }
+
     func continueAsGuest() { d.set(true, forKey: "account.welcomed"); needsWelcome = false }
-    func signOut() { d.removeObject(forKey: "account.current"); current = nil }
+    func signOut() {
+        if isMeditate { d.removeObject(forKey: "account.meditate") }
+        d.removeObject(forKey: "account.current"); current = nil
+    }
+
+    private static func meditateAccount(_ d: UserDefaults) -> Account? {
+        d.data(forKey: "account.meditate").flatMap { try? JSONDecoder().decode(Account.self, from: $0) }
+    }
 
     private func setCurrent(_ a: Account) {
         d.set(a.id, forKey: "account.current")

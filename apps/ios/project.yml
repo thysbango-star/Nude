@@ -51,6 +51,7 @@ targets:
       - NudeTests
       - Nude/Omnibox.swift
       - Nude/Security.swift
+      - Nude/MeditateClaims.swift
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
