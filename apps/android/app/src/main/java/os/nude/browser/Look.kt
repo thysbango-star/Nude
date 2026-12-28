@@ -308,17 +308,18 @@ fun NudeIdWelcome(accounts: Accounts, browser: Browser) {
                     fontSize = 13.sp, color = Color(0xFF6D6460), modifier = Modifier.padding(top = 4.dp))
                 (browser.meditateProblem ?: error.takeIf { !other })?.let { Text(it, color = Color(0xFFA33A17), fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp)) }
                 Spacer(Modifier.height(14.dp))
-                // Continue with Meditate: opens Meditate in a tab; Nude checks the answer itself and keeps only who you are.
+                // Continue with Meditate: opens Meditate in the phone's secure sign-in view (so Google works there too);
+                // Nude checks the answer itself and keeps only who you are.
                 Button({
                     starting = true; browser.meditateProblem = null; error = null
                     scope.launch {
-                        accounts.meditateBegin().onSuccess { url -> accounts.meditateOpen = true; browser.newTab(url) }.onFailure { error = it.message }
+                        accounts.meditateBegin().onSuccess { url -> accounts.meditateOpen = true; browser.openSignIn(url) }.onFailure { error = it.message }
                         starting = false
                     }
                 }, Modifier.fillMaxWidth().height(50.dp), enabled = !starting, shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = Clay)) {
                     if (starting) CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp) else Text("Continue with Meditate", fontWeight = FontWeight.SemiBold)
                 }
-                Text("Nude checks the sign-in itself and keeps only who you are, never a password or token.", fontSize = 11.sp, color = Color(0xFF9A918C), modifier = Modifier.padding(top = 6.dp))
+                Text("Sign in on Meditate with Google, Lovable or email. Nude keeps only who you are, never a password or token.", fontSize = 11.sp, color = Color(0xFF9A918C), modifier = Modifier.padding(top = 6.dp))
                 TextButton({ other = !other; error = null }, Modifier.align(Alignment.CenterHorizontally)) {
                     Text(if (other) "Hide Nude Accounts sign-in" else "Use a Nude Accounts server instead", color = Color(0xFF6D6460))
                 }

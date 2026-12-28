@@ -66,7 +66,7 @@ async function render(mode: 'signin' | 'signup' = 'signin', first = true) {
           <p class="lead">${signin ? 'Sign in with your Nude ID to pick up where you left off.' : 'One Nude ID for Nude on your computer and phone, Nude Companion, and sites with Sign in with Nude.'}</p>
           <div id="signin-err" class="err" role="alert" hidden></div>
           <button type="button" class="primary meditate" id="meditate">Continue with Meditate</button>
-          <p class="fine meditate-note">Meditate opens in a new tab. Nude checks the sign-in itself and keeps only who you are, never a password or token.</p>
+          <p class="fine meditate-note">Meditate opens in a new tab, where you can sign in with Google, Lovable or email. Nude keeps only who you are, never a password or token.</p>
           <details class="other-way"${location.hash.includes('nude-accounts') ? ' open' : ''}><summary>Use a Nude Accounts server instead</summary>
           <div id="test-mode" class="note" hidden></div>
           ${signin && info.all.length ? `<div class="known">${info.all.map((a) => `<button type="button" class="known-acc" data-id="${esc(a.id)}" data-user="${esc(a.username)}" title="${esc(a.nudeId)}"><span class="av" style="background:${esc(a.color)}">${a.photo ? `<img src="${esc(a.photo)}" alt="">` : esc(a.initials)}</span><span class="kn">${esc(a.firstName)}</span></button>`).join('')}</div>` : ''}

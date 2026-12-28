@@ -252,6 +252,25 @@ class Browser(private val activity: MainActivity, val store: Store) {
     /** What went wrong with the last Meditate sign-in (shown on the welcome screen), or null. */
     var meditateProblem by androidx.compose.runtime.mutableStateOf<String?>(null)
 
+    /**
+     * Opens Meditate's sign-in in the phone's secure sign-in view (a Custom Tab from Chrome or another full browser).
+     * Google refuses to sign anyone in inside an app's own web view, which is what Nude's tabs are, so Continue with
+     * Google on Meditate only works there. Meditate sends you back to nude://auth/callback, which MainActivity picks up.
+     * With no such browser on the phone, Meditate opens in a Nude tab (email sign-in still works there).
+     */
+    fun openSignIn(url: String) {
+        val uri = android.net.Uri.parse(url)
+        val pkg = runCatching { androidx.browser.customtabs.CustomTabsClient.getPackageName(activity, emptyList<String>(), false) }.getOrNull()
+            ?.takeIf { it != activity.packageName }
+        if (pkg != null) {
+            val tab = androidx.browser.customtabs.CustomTabsIntent.Builder().setShowTitle(true)
+                .setShareState(androidx.browser.customtabs.CustomTabsIntent.SHARE_STATE_OFF).build()
+            tab.intent.setPackage(pkg)
+            if (runCatching { tab.launchUrl(activity, uri) }.isSuccess) return
+        }
+        newTab(url)
+    }
+
     /** Finishes Continue with Meditate; closes the Meditate tab it happened in. */
     fun finishMeditate(url: String, tab: Tab?) {
         val accounts = (activity.application as NudeApplication).accounts

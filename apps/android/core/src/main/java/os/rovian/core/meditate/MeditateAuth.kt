@@ -207,8 +207,8 @@ class MeditateAuth(ctx: Context, private val config: () -> MeditateConfig, priva
         const val REDIRECT_URI = "nude://auth/callback"
         /** Nude Browser's client on Meditate (public client: not a secret). Settings can override it. */
         const val CLIENT_ID = "499bced3-ac96-435b-b212-8c6f99c281e3"
-        /** Meditate's issuer (…supabase.co/auth/v1). Empty until known; Settings → Sign-in can set it. */
-        const val ISSUER = ""
+        /** Meditate's issuer (Rovian Identity Garden on Lovable Cloud). Settings → Sign-in can point Nude elsewhere. */
+        const val ISSUER = "https://paphunkdmywsyxnqviec.supabase.co/auth/v1"
         const val SCOPE = "openid email profile"
         private const val PENDING_TTL = 10 * 60_000L
         private const val CLOCK_SKEW = 60L

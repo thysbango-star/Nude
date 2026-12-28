@@ -11,6 +11,13 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
+    <!-- Finds the browsers that can show sign-in in a secure Custom Tab (Android 11+ hides them otherwise). -->
+    <queries>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+    </queries>
+
     <application
         android:name=".NudeApplication"
         android:allowBackup="false"
