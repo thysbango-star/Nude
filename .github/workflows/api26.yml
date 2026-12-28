@@ -38,7 +38,8 @@ jobs:
         with:
           api-level: 26
           arch: x86_64
-          target: default
+          # google_apis: the plain Android 8.0 image has no working WebView, which the browser needs.
+          target: google_apis
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
