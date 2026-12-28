@@ -76,17 +76,19 @@ private let nebulaModes: [(String, String, String)] = [
     ("research", "Research", "Key facts, sources and fact-checks."), ("study", "Study", "Study guides, notes and quizzes."), ("focus", "Focus", "Short answers about the page you're on."),
 ]
 
-/// The neon frame from the motion reference: a turning conic gradient stroke.
+/// Nebula 3.6's rim: a calm blue light running round the panel's edge, one lap in 14 s, brighter while Nebula works.
 struct NeonFrame: View {
     var radius: CGFloat
     var visible: Bool
     @State private var angle: Double = 0
     var body: some View {
         RoundedRectangle(cornerRadius: radius, style: .continuous)
-            .strokeBorder(AngularGradient(colors: [.yellow, Color(red: 1, green: 0.17, blue: 0.84), Color(red: 0.48, green: 0.24, blue: 1), Color(red: 0.12, green: 0.48, blue: 1), Color(red: 0.13, green: 0.89, blue: 1), .yellow], center: .center, angle: .degrees(angle)), lineWidth: 3)
-            .opacity(visible ? 1 : 0)
-            .animation(.easeInOut(duration: 0.35), value: visible)
-            .onAppear { withAnimation(.linear(duration: 8).repeatForever(autoreverses: false)) { angle = 360 } }  // a calm lap, not a whirl
+            .strokeBorder(AngularGradient(stops: [.init(color: nebulaBlue.opacity(0), location: 0), .init(color: nebulaBlue.opacity(0), location: 0.69),
+                                                  .init(color: Color(red: 0.36, green: 0.58, blue: 1), location: 0.89), .init(color: .white, location: 0.94),
+                                                  .init(color: nebulaBlue.opacity(0), location: 1)], center: .center, angle: .degrees(angle)), lineWidth: 2)
+            .opacity(visible ? 1 : 0.45)
+            .animation(.easeInOut(duration: 0.5), value: visible)
+            .onAppear { withAnimation(.linear(duration: 14).repeatForever(autoreverses: false)) { angle = 360 } }
             .allowsHitTesting(false)
     }
 }
@@ -126,9 +128,11 @@ struct NebulaPanel: View {
             .id(section)
             composer
         }
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous)) // matte frosted glass
-        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.primary.opacity(0.07)))
-        .overlay(NeonFrame(radius: 28, visible: busy || flare).padding(-3))
+        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 34, style: .continuous))
+        .background(RadialGradient(colors: [nebulaBlue.opacity(0.14), nebulaBlue.opacity(0)], center: UnitPoint(x: 0.15, y: 1), startRadius: 0, endRadius: 320)
+            .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous)))
+        .overlay(RoundedRectangle(cornerRadius: 34, style: .continuous).stroke(Color.primary.opacity(0.07)))
+        .overlay(NeonFrame(radius: 35.5, visible: busy || flare).padding(-1.5))
         .shadow(color: .black.opacity(0.25), radius: 30, y: 12)
         .padding(10)
         .onAppear {
@@ -137,25 +141,36 @@ struct NebulaPanel: View {
         }
     }
 
+    private var modeName: String { nebulaModes.first { $0.0 == store.mode }?.1 ?? "Everyday" }
+
+    private func nextMode() {
+        let keys = nebulaModes.map { $0.0 }
+        let i = (keys.firstIndex(of: store.mode) ?? -1) + 1
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { store.mode = keys[i % keys.count] }
+        if let m = nebulaModes.first(where: { $0.0 == store.mode }) { model.toast = "\(m.1) mode: \(m.2)" }
+    }
+
     private var header: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 10) {
-                Button(action: onClose) { Image(systemName: "chevron.down").font(.body.weight(.semibold)).frame(width: 36, height: 36) }.accessibilityLabel("Close Nebula")
-                NebulaOrb(size: 22)
-                Text("Nebula").font(.title3.weight(.bold))
-                Spacer()
-                if !messages.isEmpty { Button { memory.messages = [] } label: { Image(systemName: "square.and.pencil") }.accessibilityLabel("New conversation") }
-            }
-            HStack(spacing: 8) {
+        HStack(spacing: 8) {
+            Button(action: nextMode) {
+                Image(systemName: "slider.horizontal.3").font(.body.weight(.semibold)).frame(width: 44, height: 44).background(Color.primary.opacity(0.06), in: Circle())
+            }.buttonStyle(.plain).accessibilityLabel("Mode: \(modeName)")
+            Spacer(minLength: 0)
+            HStack(spacing: 2) {
                 ForEach(NebulaSection.allCases) { s in
                     Button { withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) { section = s } } label: {
-                        Text(s.rawValue).font(.subheadline.weight(section == s ? .semibold : .medium))
-                            .padding(.horizontal, 14).padding(.vertical, 7)
-                            .background(Color.primary.opacity(section == s ? 0.12 : 0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        Text(s.rawValue).font(.subheadline.weight(.semibold)).foregroundStyle(section == s ? .primary : .secondary)
+                            .padding(.horizontal, 14).padding(.vertical, 8)
+                            .background(Color.primary.opacity(section == s ? 0.09 : 0), in: Capsule())
                     }.buttonStyle(.plain)
                 }
-                Spacer()
             }
+            .padding(4).background(.thinMaterial, in: Capsule()).overlay(Capsule().stroke(Color.primary.opacity(0.06)))
+            Spacer(minLength: 0)
+            if !messages.isEmpty { Button { memory.messages = [] } label: { Image(systemName: "square.and.pencil").frame(width: 36, height: 44) }.buttonStyle(.plain).foregroundStyle(.secondary).accessibilityLabel("New conversation") }
+            Button(action: onClose) {
+                Image(systemName: "xmark").font(.subheadline.weight(.bold)).foregroundStyle(.secondary).frame(width: 44, height: 44).background(Color.primary.opacity(0.06), in: Circle())
+            }.buttonStyle(.plain).accessibilityLabel("Close Nebula")
         }.padding(.horizontal, 14).padding(.top, 12).foregroundStyle(.primary)
     }
 
@@ -172,25 +187,41 @@ struct NebulaPanel: View {
     }
 
     private var hello: some View {
-        VStack(spacing: 12) {
-            NebulaOrb(size: 52)
-            Text(accounts.current.map { "Hi \($0.firstName), I'm Nebula" } ?? "Hi, I'm Nebula").font(.title2.weight(.bold))
-            Text(web ? "Ask me anything, or pick an action and I'll read this page for you." : "Ask me anything. Open a page and I can read it when you ask.")
-                .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
-            FlowChips(items: (nebulaQuick[store.mode] ?? nebulaQuick["everyday"]!).filter { !$0.2 || web }) { q in sharePage = q.2; send(q.1) }
-        }.frame(maxWidth: .infinity).padding(.top, 30)
+        VStack(spacing: 14) {
+            NebulaOrb(size: 150, glow: true).padding(.vertical, 18)
+            Text(web ? "Ask about this page" : accounts.current.map { "Hi \($0.firstName), I'm Nebula" } ?? "Hi, I'm Nebula").font(.title2.weight(.bold))
+            Button(action: nextMode) {
+                Text("\(modeName) mode").font(.footnote.weight(.semibold)).foregroundStyle(nebulaBlue)
+                    .padding(.horizontal, 12).padding(.vertical, 6).background(nebulaBlue.opacity(0.1), in: Capsule())
+            }.buttonStyle(.plain)
+            if !web { Text("Open a page and I can read it when you ask.").font(.subheadline).foregroundStyle(.secondary) }
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                ForEach((nebulaQuick[store.mode] ?? nebulaQuick["everyday"]!).filter { !$0.2 || web }, id: \.0) { q in
+                    Button { sharePage = q.2; send(q.1) } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "sparkle").foregroundStyle(nebulaBlue)
+                            Text(q.0).font(.subheadline.weight(.medium)).lineLimit(1)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.horizontal, 14).frame(height: 52)
+                        .background(.thinMaterial, in: Capsule()).overlay(Capsule().stroke(Color.primary.opacity(0.06)))
+                    }.buttonStyle(.plain)
+                }
+            }.padding(.top, 10)
+        }.frame(maxWidth: .infinity).padding(.top, 10)
     }
 
     private func bubble(_ m: ChatMessage) -> some View {
         let mine = m.role == "user"
         return HStack(alignment: .top, spacing: 10) {
-            if mine { Spacer(minLength: 40) } else { NebulaOrb(size: 18).padding(.top, 2) }
+            if mine { Spacer(minLength: 40) } else { NebulaOrb(size: 28).padding(.top, 4) }
             VStack(alignment: .leading, spacing: 6) {
                 if m.text.isEmpty && !mine && !m.isError { TypingDots() } else {
                     Text((try? AttributedString(markdown: m.text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(m.text))
-                        .textSelection(.enabled).foregroundStyle(mine ? AnyShapeStyle(Color(.systemBackground)) : m.isError ? AnyShapeStyle(Color.red) : AnyShapeStyle(Color.primary))
+                        .textSelection(.enabled).foregroundStyle(mine ? AnyShapeStyle(Color.white) : m.isError ? AnyShapeStyle(Color.red) : AnyShapeStyle(Color.primary))
                 }
                 if !mine && !m.text.isEmpty && !m.isError {
+                    Divider().opacity(0.5)
                     Text(m.sources.isEmpty ? "No page content was shared." : "Used: \(m.sources.joined(separator: ", "))").font(.caption2).foregroundStyle(.secondary)
                     HStack(spacing: 14) {
                         Button { UIPasteboard.general.string = m.text } label: { Image(systemName: "doc.on.doc") }.accessibilityLabel("Copy")
@@ -199,13 +230,14 @@ struct NebulaPanel: View {
                 }
                 if let n = m.note { Text(n).font(.caption2).foregroundStyle(.secondary) }
             }
-            .padding(mine ? 12 : 0)
-            .background(mine ? AnyShapeStyle(Color.primary) : AnyShapeStyle(Color.clear), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .padding(.horizontal, 16).padding(.vertical, mine ? 11 : 14)
+            .background(mine ? AnyShapeStyle(LinearGradient(colors: [Color(red: 0.36, green: 0.58, blue: 1), nebulaBlue, Color(red: 0.1, green: 0.31, blue: 0.82)], startPoint: .top, endPoint: .bottom))
+                        : AnyShapeStyle(Color(.secondarySystemBackground)), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             if !mine { Spacer(minLength: 20) }
         }
     }
 
-    /// Spaces on iPhone and iPad: open tabs grouped by site; the current space is highlighted pink, as in the reference.
+    /// Spaces on iPhone and iPad: open tabs grouped by site; the current space is highlighted in Nebula blue.
     private var spaces: some View {
         let groups = Dictionary(grouping: model.tabs) { t in t.isHome || !t.url.hasPrefix("http") ? "New tabs" : Omnibox.host(t.url).replacingOccurrences(of: "www.", with: "") }
         let names = groups.keys.sorted()
@@ -224,8 +256,8 @@ struct NebulaPanel: View {
                         }
                     }
                     .padding(.vertical, 6)
-                    .foregroundStyle(current ? Color(red: 0.16, green: 0.08, blue: 0.09) : Color.primary)
-                    .background(current ? AnyShapeStyle(Color(red: 0.89, green: 0.71, blue: 0.73)) : AnyShapeStyle(Color.primary.opacity(0.05)), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .foregroundStyle(current ? Color.white : Color.primary)
+                    .background(current ? AnyShapeStyle(nebulaBlue) : AnyShapeStyle(Color(.secondarySystemBackground)), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                     .transition(.opacity.combined(with: .scale(scale: 0.96)))
                     .animation(.spring(response: 0.4, dampingFraction: 0.85).delay(Double(i) * 0.04), value: section)
                 }
@@ -243,8 +275,8 @@ struct NebulaPanel: View {
                             Text(m.1).font(.headline)
                             Text(m.2).font(.subheadline).opacity(0.75)
                         }.frame(maxWidth: .infinity, alignment: .leading).padding(16)
-                        .foregroundStyle(on ? Color(red: 0.16, green: 0.08, blue: 0.09) : Color.primary)
-                        .background(on ? AnyShapeStyle(Color(red: 0.89, green: 0.71, blue: 0.73)) : AnyShapeStyle(Color.primary.opacity(0.05)), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .foregroundStyle(on ? Color.white : Color.primary)
+                        .background(on ? AnyShapeStyle(nebulaBlue) : AnyShapeStyle(Color(.secondarySystemBackground)), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                     }.buttonStyle(.plain)
                 }
             }.padding(14)
@@ -252,34 +284,38 @@ struct NebulaPanel: View {
     }
 
     private var composer: some View {
-        VStack(spacing: 6) {
-            if sharePage, let t = model.active {
-                HStack(spacing: 6) {
-                    Text(t.title.isEmpty ? "This page" : String(t.title.prefix(30))).font(.caption.weight(.semibold))
-                    Button { sharePage = false } label: { Image(systemName: "xmark").font(.caption2.weight(.bold)) }.accessibilityLabel("Stop sharing this page")
-                }.padding(.horizontal, 10).padding(.vertical, 5).background(Color.primary.opacity(0.07), in: Capsule()).transition(.scale.combined(with: .opacity))
+        VStack(spacing: 8) {
+            // Share this page: a plain switch, so you always know what Nebula can see.
+            if web, let t = model.active {
+                let host = Omnibox.host(t.url).replacingOccurrences(of: "www.", with: "")
+                Toggle(isOn: $sharePage.animation(.spring(response: 0.3, dampingFraction: 0.8))) {
+                    HStack(spacing: 8) {
+                        Text(String(host.prefix(1)).uppercased()).font(.caption2.weight(.heavy)).foregroundStyle(.white)
+                            .frame(width: 22, height: 22).background(Color(red: 0.1, green: 0.36, blue: 0.9), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                        Text(sharePage ? "Nebula can see \(host)" : "Share \(host) with Nebula").font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                }.tint(nebulaBlue).padding(.horizontal, 4)
             }
             HStack(spacing: 6) {
-                Button { withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { if web { sharePage.toggle() } else { model.toast = "Open a web page to share it with Nebula" } } } label: {
-                    Image(systemName: sharePage ? "checkmark" : "plus").font(.title3.weight(.medium)).frame(width: 40, height: 40)
-                }.accessibilityLabel("Share this page")
-                TextField(sharePage ? "Ask about this page" : "Ask Nebula anything", text: $input, axis: .vertical).lineLimit(1...5).focused($focused)
+                TextField(sharePage ? "Ask about this page" : "Ask Nebula", text: $input, axis: .vertical).lineLimit(1...4).focused($focused).padding(.leading, 12)
                     .onSubmit { send(input) }
                 Button {
                     store.nebulaSpeed = store.nebulaSpeed == "auto" ? "fast" : store.nebulaSpeed == "fast" ? "thorough" : "auto"
                     model.toast = ["auto": "Auto: fast for chat, deep when you share a page", "fast": "Fast answers", "thorough": "Deep answers: slower, more careful"][store.nebulaSpeed]
                 } label: {
-                    Text(["auto": "Auto", "fast": "Fast", "thorough": "Deep"][store.nebulaSpeed] ?? "Auto").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                        .padding(.horizontal, 10).padding(.vertical, 6).background(Color.primary.opacity(0.07), in: Capsule())
+                    Text(["auto": "Auto", "fast": "Fast", "thorough": "Deep"][store.nebulaSpeed] ?? "Auto").font(.footnote.weight(.semibold)).foregroundStyle(.primary)
+                        .padding(.horizontal, 12).frame(height: 40).background(Color.primary.opacity(0.06), in: Capsule())
                 }.accessibilityLabel("Answer speed")
                 Button { send(input) } label: {
-                    Image(systemName: "arrow.up").font(.body.weight(.bold)).foregroundStyle(Color(.systemBackground))
-                        .frame(width: 42, height: 42).background(Color.primary.opacity(canSend ? 1 : 0.25), in: Circle())
+                    Image(systemName: "arrow.up").font(.body.weight(.bold)).foregroundStyle(.white)
+                        .frame(width: 48, height: 48)
+                        .background(LinearGradient(colors: [Color(red: 0.36, green: 0.58, blue: 1), nebulaBlue, Color(red: 0.1, green: 0.31, blue: 0.82)], startPoint: .top, endPoint: .bottom).opacity(canSend ? 1 : 0.4), in: Circle())
                         .scaleEffect(canSend ? 1 : 0.9).animation(.spring(response: 0.3, dampingFraction: 0.6), value: canSend)
                 }.disabled(!canSend).keyboardShortcut(.return, modifiers: .command).accessibilityLabel("Send")
             }
-            .padding(.leading, 6).padding(.trailing, 6).padding(.vertical, 6)
-            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .padding(7).frame(minHeight: 62)
+            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 31, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 31, style: .continuous).stroke(Color.primary.opacity(0.06)))
             Text("Nebula only sees what you share. It can make mistakes.").font(.caption2).foregroundStyle(.secondary)
         }.padding(12)
     }

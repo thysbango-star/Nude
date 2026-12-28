@@ -21,15 +21,37 @@ struct NudeMark: View {
 }
 
 /// Nebula's orb: a slowly turning neon gradient.
+/// Nebula 3.6's glossy orb: a lit blue sphere with a slow light turning inside it, and an optional breathing glow.
+let nebulaBlue = Color(red: 0.12, green: 0.42, blue: 1)
 struct NebulaOrb: View {
     var size: CGFloat = 30
+    var glow = false
     @State private var spin = false
+    @State private var breathe = false
     var body: some View {
-        Circle().fill(nebulaGradient)
-            .overlay(Image(systemName: "sparkle").font(.system(size: size * 0.45, weight: .semibold)).foregroundStyle(.white))
-            .rotationEffect(.degrees(spin ? 360 : 0))
-            .frame(width: size, height: size)
-            .onAppear { withAnimation(.linear(duration: 6).repeatForever(autoreverses: false)) { spin = true } }
+        ZStack {
+            if glow {
+                Circle().fill(RadialGradient(colors: [nebulaBlue.opacity(0.32), nebulaBlue.opacity(0)], center: .center, startRadius: 0, endRadius: size * 0.8))
+                    .frame(width: size * 1.6, height: size * 1.6).scaleEffect(breathe ? 1.06 : 0.94).opacity(breathe ? 1 : 0.75)
+            }
+            Circle()
+                .fill(RadialGradient(stops: [.init(color: .white, location: 0), .init(color: Color(red: 0.66, green: 0.78, blue: 1), location: 0.16),
+                                             .init(color: nebulaBlue, location: 0.5), .init(color: Color(red: 0.04, green: 0.17, blue: 0.59), location: 1)],
+                                     center: UnitPoint(x: 0.34, y: 0.28), startRadius: 0, endRadius: size))
+                .overlay(Circle().fill(AngularGradient(colors: [.white.opacity(0), .white.opacity(0.32), .white.opacity(0), Color(red: 0.55, green: 0.7, blue: 1).opacity(0.38), .white.opacity(0)], center: .center))
+                    .blur(radius: max(1, size / 22)).blendMode(.screen).rotationEffect(.degrees(spin ? 360 : 0)))
+                .overlay(Circle().fill(RadialGradient(colors: [.clear, Color(red: 0.02, green: 0.07, blue: 0.31).opacity(0.45)], center: UnitPoint(x: 0.4, y: 0.35), startRadius: size * 0.2, endRadius: size * 0.62)))
+                .overlay(Ellipse().fill(.white.opacity(0.5)).frame(width: size * 0.32, height: size * 0.15).blur(radius: max(0.5, size / 30))
+                    .rotationEffect(.degrees(-24)).offset(x: -size * 0.16, y: -size * 0.29))
+                .clipShape(Circle())
+                .frame(width: size, height: size)
+        }
+        .frame(width: size, height: size)
+        .onAppear {
+            withAnimation(.linear(duration: 14).repeatForever(autoreverses: false)) { spin = true }
+            if glow { withAnimation(.easeInOut(duration: 2.5).repeatForever(autoreverses: true)) { breathe = true } }
+        }
+        .accessibilityHidden(true)
     }
 }
 
