@@ -565,3 +565,34 @@ svg { display: block; }
 .passgate-pop p { margin: 6px 0; color: var(--text-2); font-size: 12.5px; line-height: 1.45; }
 .passgate-pop .pg-qr { width: 200px; margin: 10px auto; padding: 10px; background: #fff; border-radius: 14px; }
 .passgate-pop .pg-qr svg { width: 100%; height: auto; }
+
+/* ------------------------------------------------------------------ Nebula 3.6 look
+   Nebula inside Nude now looks like the Nebula app: a glossy blue orb, a calm blue light round the panel
+   (one lap in 14 s), round glass shortcut pills, blue question bubbles, answer cards and the Nebula composer. */
+:root {
+  --neb-blue: #1F6BFF;
+  --neb-rim: conic-gradient(from var(--neon-angle, 0deg), rgba(31,107,255,0) 0deg, rgba(31,107,255,0) 250deg, #5C93FF 320deg, #fff 340deg, rgba(31,107,255,0) 360deg);
+  --orb: radial-gradient(circle at 34% 28%, #fff 0%, #A8C6FF 16%, #1F6BFF 50%, #0B2C96 100%);
+}
+.orb { box-shadow: inset -3px -4px 7px rgba(4,18,80,.5), inset 2px 3px 5px rgba(255,255,255,.4), 0 4px 12px -4px rgba(31,107,255,.65); overflow: visible; }
+.orb::before { content: ""; position: absolute; left: 20%; top: 14%; width: 32%; height: 16%; border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(1px); transform: rotate(-24deg); }
+.orb::after { background: radial-gradient(circle, rgba(31,107,255,.45), rgba(31,107,255,0) 70%); filter: none; inset: -40%; animation: orb-breathe 5s ease-in-out infinite; }
+.orb.lg { width: 120px; height: 120px; }
+.hello .orb.lg::after { opacity: .9; }
+@keyframes orb-breathe { 50% { transform: scale(1.08); opacity: .7; } }
+#content::after, .nebula-panel::after { background: var(--neb-rim); animation-duration: 14s; }
+#content::before { background: radial-gradient(closest-side, rgba(31,107,255,.6), rgba(31,107,255,0)); }
+.nebula-panel.thinking::after { animation: neon-spin 14s linear infinite; opacity: 1; }
+.hello { gap: 14px; padding: 48px 0 14px; }
+.hello h3 { font-size: 26px; letter-spacing: -0.02em; }
+.nebula-panel .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 18px auto 0; }
+.nebula-panel .chip { height: 52px; padding: 0 16px; border-radius: 26px; font-size: 15px; background: var(--glass-strong); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-sm); backdrop-filter: var(--blur); }
+.nebula-panel .chip svg { width: 19px; height: 19px; color: var(--neb-blue); }
+.msg.user .bubble { padding: 11px 16px; border-radius: 22px; background: linear-gradient(180deg, #5C93FF, #1F6BFF 55%, #1A4FD0); color: #fff; box-shadow: inset 1px 1px 0 rgba(255,255,255,.3), 0 8px 18px -10px rgba(31,107,255,.8); }
+.msg.assistant .body { padding: 14px 16px; border-radius: 22px; background: var(--glass-strong); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-sm); }
+.msg .cite { border-radius: 9px; background: var(--neb-blue); color: #fff; }
+.nb-input { min-height: 62px; padding: 7px; border-radius: 31px; }
+.nb-input .plus { width: 48px; height: 48px; background: var(--surface-2); }
+.send { width: 48px; height: 48px; background: linear-gradient(180deg, #5C93FF, #1F6BFF 55%, #1A4FD0); color: #fff; box-shadow: inset 1px 1px 0 rgba(255,255,255,.35), 0 8px 18px -8px rgba(31,107,255,.8); }
+.nb-rail .dots i:first-child { background: var(--orb); }
+@media (prefers-reduced-motion: reduce) { .orb::after, #content::after, .nebula-panel::after { animation: none; } }
