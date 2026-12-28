@@ -86,7 +86,7 @@ struct NeonFrame: View {
             .strokeBorder(AngularGradient(colors: [.yellow, Color(red: 1, green: 0.17, blue: 0.84), Color(red: 0.48, green: 0.24, blue: 1), Color(red: 0.12, green: 0.48, blue: 1), Color(red: 0.13, green: 0.89, blue: 1), .yellow], center: .center, angle: .degrees(angle)), lineWidth: 3)
             .opacity(visible ? 1 : 0)
             .animation(.easeInOut(duration: 0.35), value: visible)
-            .onAppear { withAnimation(.linear(duration: 2.4).repeatForever(autoreverses: false)) { angle = 360 } }
+            .onAppear { withAnimation(.linear(duration: 8).repeatForever(autoreverses: false)) { angle = 360 } }  // a calm lap, not a whirl
             .allowsHitTesting(false)
     }
 }

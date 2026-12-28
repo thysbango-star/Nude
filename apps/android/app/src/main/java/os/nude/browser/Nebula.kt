@@ -209,7 +209,7 @@ private fun NebulaPanel(browser: Browser, onDismiss: () -> Unit) {
     val ink = if (dark) Color(0xFFF1F1F3) else Color(0xFF18181B)
     val sub = ink.copy(alpha = 0.6f)
     val neon = rememberInfiniteTransition(label = "neon")
-    val angle by neon.animateFloat(0f, 360f, infiniteRepeatable(tween(2400, easing = LinearEasing)), label = "angle")
+    val angle by neon.animateFloat(0f, 360f, infiniteRepeatable(tween(8000, easing = LinearEasing)), label = "angle")  // a calm lap, not a whirl
     val frame by animateFloatAsState(if (busy || flare) 1f else 0f, tween(350), label = "frame")
 
     Box(

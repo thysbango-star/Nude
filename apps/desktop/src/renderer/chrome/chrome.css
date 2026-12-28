@@ -110,7 +110,7 @@ svg { display: block; }
 .nebula-btn:hover { transform: scale(1.08); }
 .nebula-btn:active { transform: scale(.94); }
 .orb { width: 22px; height: 22px; border-radius: 50%; background: var(--orb); box-shadow: 0 0 12px rgba(180, 100, 255, .45); position: relative; }
-.orb::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: var(--neon); filter: blur(5px); opacity: 0; transition: opacity var(--t); z-index: -1; animation: neon-spin 3s linear infinite; }
+.orb::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: var(--neon); filter: blur(5px); opacity: 0; transition: opacity var(--t); z-index: -1; animation: neon-spin 8s linear infinite; }
 .nebula-btn.on .orb::after, .thinking .orb::after { opacity: .9; }
 .orb.lg { width: 44px; height: 44px; }
 .orb.xs { width: 18px; height: 18px; box-shadow: none; flex: none; }
@@ -160,8 +160,8 @@ svg { display: block; }
 #snapshot.frost { filter: blur(26px) saturate(1.1) brightness(.92); transform: scale(1.04); }
 
 /* Nebula working on the page: the neon frame from the motion reference (video 2). */
-#content::after { content: ""; position: absolute; inset: -3px; border-radius: 15px; padding: 3px; background: var(--neon); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; pointer-events: none; transition: opacity .35s; animation: neon-spin 2.4s linear infinite; z-index: 5; }
-#content::before { content: ""; position: absolute; inset: -14px; border-radius: 26px; background: var(--neon); filter: blur(22px); opacity: 0; pointer-events: none; transition: opacity .35s; animation: neon-spin 2.4s linear infinite; z-index: -1; }
+#content::after { content: ""; position: absolute; inset: -3px; border-radius: 15px; padding: 3px; background: var(--neon); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; pointer-events: none; transition: opacity .35s; animation: neon-spin 8s linear infinite; z-index: 5; }
+#content::before { content: ""; position: absolute; inset: -14px; border-radius: 26px; background: var(--neon); filter: blur(22px); opacity: 0; pointer-events: none; transition: opacity .35s; animation: neon-spin 8s linear infinite; z-index: -1; }
 #content.nebula-panel::after { opacity: 1; }
 #content.nebula::before { opacity: .38; }
 
@@ -460,9 +460,9 @@ svg { display: block; }
 .nebula-panel::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; background: var(--neon); pointer-events: none; z-index: 3;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: neon-spin 1.6s linear infinite, nebula-ring 1.3s var(--ease) forwards;
+  animation: neon-spin 8s linear infinite, nebula-ring 1.3s var(--ease) forwards;
 }
-.nebula-panel.thinking::after { animation: neon-spin 1.6s linear infinite; opacity: 1; }
+.nebula-panel.thinking::after { animation: neon-spin 8s linear infinite; opacity: 1; }
 @keyframes nebula-ring { 0% { opacity: 1; } 65% { opacity: .85; } 100% { opacity: 0; } }
 .nb-body > * { animation: section-in 240ms var(--ease); }
 @keyframes section-in { from { opacity: 0; transform: translateY(8px); } }
