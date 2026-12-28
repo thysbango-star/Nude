@@ -1,0 +1,9 @@
+Active Camera Clients:
+(Camera ID: 1, Cost: 100, PID: 3192, Score: 0, State: 2User Id: 0, Client Package Name: os.rovian.defender, Conflicting Client Devices: {})
+  12-28 05:15:25 : CONNECT device 1 client for package os.rovian.defender (PID 3192)
+  12-28 05:16:13 : Device 1 is open. Client instance dump:
+    Client priority score: 0 state: 2
+    Client PID: 3192
+    Client package: os.rovian.defender
+  CameraDeviceClient[1] (0x7cb7469dff50) dump:
+    Current client UID 10192

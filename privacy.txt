@@ -1,0 +1,5 @@
+12-28 05:15:24.419   520   898 I ActivityManager: Background started FGS: Allowed [callingPackage: os.rovian.defender; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=os.rovian.defender.privacy.START cmp=os.rovian.defender/.privacy.PrivacyScreenService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-28 05:15:25.363  3192  4600 I PrivacyScreen: Watching for onlookers: front camera 320x240
+12-28 05:15:26.186  3192  4600 D PrivacyScreen: Onlooker check: 0 face(s)
+12-28 05:15:46.388  3192  4600 D PrivacyScreen: Onlooker check: 0 face(s)
+12-28 05:16:04.392  3192  4600 D PrivacyScreen: Onlooker check: 0 face(s)

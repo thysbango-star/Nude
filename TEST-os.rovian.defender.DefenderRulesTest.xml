@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="os.rovian.defender.DefenderRulesTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-28T05:11:12" hostname="runnervmee2he" time="0.08">
+  <properties/>
+  <testcase name="linkExtractionFromMessages" classname="os.rovian.defender.DefenderRulesTest" time="0.027"/>
+  <testcase name="patchLevelAges" classname="os.rovian.defender.DefenderRulesTest" time="0.017"/>
+  <testcase name="storeAppWithNothingRiskyIsInfo" classname="os.rovian.defender.DefenderRulesTest" time="0.002"/>
+  <testcase name="threatListMatchIsHighAndNamed" classname="os.rovian.defender.DefenderRulesTest" time="0.001"/>
+  <testcase name="screenLockAndUsbDebugging" classname="os.rovian.defender.DefenderRulesTest" time="0.0"/>
+  <testcase name="plainImageHasSafeIndicatorsNotSafe" classname="os.rovian.defender.DefenderRulesTest" time="0.009"/>
+  <testcase name="storeAppWithAccessibilityIsOnlyLow" classname="os.rovian.defender.DefenderRulesTest" time="0.0"/>
+  <testcase name="ordinaryLinkGetsSafeIndicatorsAtBest" classname="os.rovian.defender.DefenderRulesTest" time="0.012"/>
+  <testcase name="redirectToAnotherSiteIsReported" classname="os.rovian.defender.DefenderRulesTest" time="0.006"/>
+  <testcase name="veryOldTargetIsMedium" classname="os.rovian.defender.DefenderRulesTest" time="0.0"/>
+  <testcase name="knownBadHashIsDangerous" classname="os.rovian.defender.DefenderRulesTest" time="0.001"/>
+  <testcase name="lookalikeLinkIsNotSafe" classname="os.rovian.defender.DefenderRulesTest" time="0.0"/>
+  <testcase name="protectionFollowsTheWorstFinding" classname="os.rovian.defender.DefenderRulesTest" time="0.001"/>
+  <testcase name="disguisedExecutableIsDangerous" classname="os.rovian.defender.DefenderRulesTest" time="0.001"/>
+  <testcase name="accessibilityPlusOverlayOutsideStoreIsHigh" classname="os.rovian.defender.DefenderRulesTest" time="0.0"/>
+  <testcase name="sideloadedSmsReaderIsHigh" classname="os.rovian.defender.DefenderRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
