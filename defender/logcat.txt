@@ -1,0 +1,484 @@
+--------- beginning of main
+12-28 05:14:44.564  4921  4921 I dex2oat : dex2oat took 7.317s (6.654s cpu) (threads: 2) arena alloc=233KB (239288B) java alloc=9MB (9660112B) native alloc=18MB (19465272B) free=3MB (3603400B) swap=16MB (16777216B)
+12-28 05:14:44.629  1517  1710 D installd: Applied hard quotas for 10078
+12-28 05:14:44.631  1643  1643 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@8b58f10)
+12-28 05:14:44.635  1643  1668 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@8b58f10)
+12-28 05:14:44.644  1643  1643 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@683640e)
+12-28 05:14:44.647  1643  1668 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@683640e)
+12-28 05:14:44.649  1517  1710 E         : Couldn't opendir /data/app/vmdl676895705.tmp: No such file or directory
+12-28 05:14:44.649  1517  1710 E installd: Failed to delete /data/app/vmdl676895705.tmp: No such file or directory
+12-28 05:14:44.682  1643  1732 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-28 05:14:44.698  2173  2846 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-28 05:14:44.699  1780  4281 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:os.rovian.defender flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-28 05:14:44.701  1780  4281 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:os.rovian.defender flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-28 05:14:44.716  1938  1938 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 05:14:44.718  2173  4924 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-28 05:14:44.720  1938  1938 D ImsResolver: maybeAddedImsService, packageName: os.rovian.defender
+12-28 05:14:44.720  1938  1938 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-28 05:14:44.731  2173  4924 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
+12-28 05:14:44.731  2173  4924 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:os.rovian.defender flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-28 05:14:44.747  2173  4941 I FontLog : Package os.rovian.defender has no metadata [CONTEXT service_id=132 ]
+12-28 05:14:44.812  1643  1654 I zygote64: Background concurrent copying GC freed 22485(1286KB) AllocSpace objects, 6(120KB) LOS objects, 40% free, 8MB/14MB, paused 599us total 172.285ms
+12-28 05:14:44.835  2173  4924 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://ngtO18YegDUEJBPPOgIbJ-fWU1zvxsVpBmklZdeadccySeWe2LYnb-PJ5iv0ekVzN52VMi6_KGksZsdiOz--Fw==@os.rovian.defender/ was not found. Marking affiliation data as stale...
+12-28 05:14:44.989  2173  3278 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 05:14:44.990  2173  3278 I Icing   : Indexing done com.google.android.gms-apps
+12-28 05:14:45.219  1643  1663 D WificondControl: Scan result ready event
+--------- beginning of system
+12-28 05:14:47.250  1643  4031 I ActivityManager: Killing 2770:com.google.android.deskclock/u0a65 (adj 906): empty #17
+12-28 05:14:47.447  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:14:47.447  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:48.297  1643  3480 I ActivityManager: Killing 4420:com.google.android.apps.maps/u0a60 (adj 906): empty #17
+12-28 05:14:50.001  2173  3278 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 05:14:50.002  2173  3278 I Icing   : Indexing done com.google.android.gms-apps
+12-28 05:14:50.859  4951  4951 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 05:14:50.890  4951  4951 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:50.898  4951  4951 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 05:14:50.899  4951  4951 W Monkey  : args: [-p, os.rovian.defender, -c, android.intent.category.LAUNCHER, 1]
+12-28 05:14:50.899  4951  4951 W Monkey  :  arg: "-p"
+12-28 05:14:50.899  4951  4951 W Monkey  :  arg: "os.rovian.defender"
+12-28 05:14:50.899  4951  4951 W Monkey  :  arg: "-c"
+12-28 05:14:50.899  4951  4951 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-28 05:14:50.900  4951  4951 W Monkey  :  arg: "1"
+12-28 05:14:50.900  4951  4951 W Monkey  : data="os.rovian.defender"
+12-28 05:14:50.900  4951  4951 W Monkey  : data="android.intent.category.LAUNCHER"
+12-28 05:14:50.925  1643  1669 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{acdce0b u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{5ea44e8 4951 (unknown name)/2000/u-1 remote:e35a785}: process gone or crashing
+12-28 05:14:50.936  1643  2301 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=os.rovian.defender/.DefenderActivity} from uid 2000
+12-28 05:14:50.936  1643  2301 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-28 05:14:50.936  1643  2301 W Binder  : java.lang.Throwable
+12-28 05:14:50.936  1643  2301 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-28 05:14:50.936  1643  2301 W Binder  : 	at android.app.IActivityController$Stub$Proxy.activityStarting(IActivityController.java:172)
+12-28 05:14:50.936  1643  2301 W Binder  : 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:445)
+12-28 05:14:50.936  1643  2301 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
+12-28 05:14:50.936  1643  2301 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityMayWait(ActivityStarter.java:827)
+12-28 05:14:50.936  1643  2301 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivityAsUser(ActivityManagerService.java:4497)
+12-28 05:14:50.936  1643  2301 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivity(ActivityManagerService.java:4464)
+12-28 05:14:50.936  1643  2301 W Binder  : 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:121)
+12-28 05:14:50.936  1643  2301 W Binder  : 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+12-28 05:14:50.936  1643  2301 W Binder  : 	at android.os.Binder.execTransact(Binder.java:674)
+12-28 05:14:50.948  4951  4951 I Monkey  : Events injected: 1
+12-28 05:14:50.953  1643  2935 I ActivityManager: Start proc 4962:os.rovian.defender/u0a78 for activity os.rovian.defender/.DefenderActivity
+12-28 05:14:50.954  4962  4962 I zygote64: Late-enabling -Xcheck:jni
+12-28 05:14:50.961  4951  4951 I Monkey  : ## Network stats: elapsed time=13ms (0ms mobile, 0ms wifi, 13ms not connected)
+12-28 05:14:50.964  4962  4962 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:14:50.966  4951  4951 I com.android.commands.monkey: System.exit called, status: 0
+12-28 05:14:50.967  4951  4951 I AndroidRuntime: VM exiting with result code 0.
+12-28 05:14:50.969  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:14:51.006  4797  4828 D EGL_emulation: eglMakeCurrent: 0x73191c4740a0: ver 3 0 (tinfo 0x73191c4cb160)
+12-28 05:14:51.010  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:14:51.011  1643  4262 D         : HostConnection::get() New Host Connection established 0x73190e123640, tid 4262
+12-28 05:14:51.034  1815  1829 D         : HostConnection::get() New Host Connection established 0x731928d15500, tid 1829
+12-28 05:14:51.052  4962  4962 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-28 05:14:51.064  1643  2301 D PackageManager: Ephemeral installer not found with new action; try old one
+12-28 05:14:51.064  1643  2301 D PackageManager: Clear ephemeral installer activity
+12-28 05:14:51.064  4962  4962 D WM-PackageManagerHelper: androidx.work.impl.background.systemjob.SystemJobService enabled
+12-28 05:14:51.064  4962  4962 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-28 05:14:51.101  4962  4962 W zygote64: Class androidx.compose.runtime.snapshots.SnapshotStateList failed lock verification and will run slower.
+12-28 05:14:51.101  4962  4962 W zygote64: Common causes for lock verification issues are non-optimized dex code
+12-28 05:14:51.101  4962  4962 W zygote64: and incorrect proguard optimizations.
+12-28 05:14:51.133  1815  1826 D         : HostConnection::get() New Host Connection established 0x73190f1e9060, tid 1826
+12-28 05:14:51.152  1402  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:14:51.154  1643  4262 D PackageManager: Ephemeral installer not found with new action; try old one
+12-28 05:14:51.154  1643  4262 D PackageManager: Clear ephemeral installer activity
+12-28 05:14:51.156  4962  4987 D OpenGLRenderer: HWUI GL Pipeline
+12-28 05:14:51.247  1643  4262 D CryptdConnector: SND -> {9 cryptfs getpwtype}
+12-28 05:14:51.247  1345  1350 D VoldCryptCmdListener: cryptfs getpwtype
+12-28 05:14:51.247  1643  1736 D CryptdConnector: RCV <- {213 9 default}
+12-28 05:14:51.393  4962  4974 I zygote64: Background concurrent copying GC freed 7342(818KB) AllocSpace objects, 0(0B) LOS objects, 50% free, 2MB/5MB, paused 832us total 208.930ms
+12-28 05:14:51.417  4962  4968 I zygote64: Do partial code cache collection, code=19KB, data=29KB
+12-28 05:14:51.417  4962  4968 I zygote64: After code cache collection, code=18KB, data=28KB
+12-28 05:14:51.417  4962  4968 I zygote64: Increasing code cache capacity to 128KB
+12-28 05:14:51.563  4962  4968 I zygote64: Do partial code cache collection, code=57KB, data=57KB
+12-28 05:14:51.564  4962  4968 I zygote64: After code cache collection, code=56KB, data=57KB
+12-28 05:14:51.564  4962  4968 I zygote64: Increasing code cache capacity to 256KB
+12-28 05:14:51.618  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:14:51.619  4962  4987 D         : HostConnection::get() New Host Connection established 0x73191af5c420, tid 4987
+12-28 05:14:51.620  4962  4987 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 05:14:51.620  4962  4987 D OpenGLRenderer: Swap behavior 1
+12-28 05:14:51.621  4962  4987 D EGL_emulation: eglCreateContext: 0x73191c477ac0: maj 3 min 0 rcv 3
+12-28 05:14:51.621  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:14:51.621  4962  4987 D EGL_emulation: eglMakeCurrent: 0x73191c477ac0: ver 3 0 (tinfo 0x73191af725c0)
+12-28 05:14:51.625  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:14:51.685  4962  4968 I zygote64: Do full code cache collection, code=119KB, data=120KB
+12-28 05:14:51.685  4962  4968 I zygote64: After code cache collection, code=72KB, data=47KB
+12-28 05:14:51.690  4962  4968 I zygote64: Do partial code cache collection, code=74KB, data=56KB
+12-28 05:14:51.690  4962  4968 I zygote64: After code cache collection, code=74KB, data=56KB
+12-28 05:14:51.690  4962  4968 I zygote64: Increasing code cache capacity to 512KB
+12-28 05:14:51.702  4962  4962 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-28 05:14:51.736  4962  4987 D EGL_emulation: eglMakeCurrent: 0x73191c477ac0: ver 3 0 (tinfo 0x73191af725c0)
+12-28 05:14:51.770  1643  1765 D OpenGLRenderer: HWUI GL Pipeline
+12-28 05:14:51.771  1402  2023 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:14:51.777  1643  4993 D         : HostConnection::get() New Host Connection established 0x73190f9a90e0, tid 4993
+12-28 05:14:51.821  1643  4993 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 05:14:51.821  1643  4993 D OpenGLRenderer: Swap behavior 1
+12-28 05:14:51.822  1643  4993 D EGL_emulation: eglCreateContext: 0x73190641b980: maj 3 min 0 rcv 3
+12-28 05:14:51.900  1643  4993 D EGL_emulation: eglMakeCurrent: 0x73190641b980: ver 3 0 (tinfo 0x73190645dec0)
+12-28 05:14:52.261  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:14:52.261  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:52.279  2173  4995 I Vision  : Requesting optional module download of ocr.
+12-28 05:14:52.280  2173  4995 I Vision  : Checking for download completion for 140081 -- ocr
+12-28 05:14:52.290  2395  2395 I zygote  : Deoptimizing void com.google.android.apps.gsa.search.core.service.worker.a.a.a(com.google.android.apps.gsa.search.core.state.qc) due to JIT inline cache
+12-28 05:14:52.299  2395  2395 I zygote  : Deoptimizing com.google.common.collect.dk com.google.common.collect.dk.c(int, java.lang.Object[]) due to JIT inline cache
+12-28 05:14:52.299  2395  2395 I zygote  : Deoptimizing void com.google.android.apps.gsa.search.core.service.workcontroller.a.b.cZ(boolean) due to JIT same target
+12-28 05:14:52.343  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-28 05:14:52.343  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-28 05:14:52.343  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-28 05:14:52.343  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-28 05:14:52.343  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-28 05:14:52.343  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-28 05:14:52.343  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-28 05:14:52.343  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-28 05:14:52.343  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
+12-28 05:14:52.344  2395  2801 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
+12-28 05:14:53.125  1643  1677 I ActivityManager: Displayed os.rovian.defender/.DefenderActivity: +2s171ms
+12-28 05:14:53.128  1518  1518 I keystore: del USRPKEY_rovian-defender-events 10078
+12-28 05:14:53.128  1518  1518 I keystore: del USRSKEY_rovian-defender-events 10078
+12-28 05:14:53.130  1518  1518 I keystore: del USRCERT_rovian-defender-events 10078
+12-28 05:14:53.130  1518  1518 I keystore: del CACERT_rovian-defender-events 10078
+12-28 05:14:53.190  4962  4962 I Choreographer: Skipped 88 frames!  The application may be doing too much work on its main thread.
+12-28 05:14:53.381  4962  4968 I zygote64: Do full code cache collection, code=173KB, data=192KB
+12-28 05:14:53.381  4962  4968 I zygote64: After code cache collection, code=165KB, data=124KB
+12-28 05:14:53.381  4962  4968 I zygote64: JIT allocated 56KB for stack maps of void os.rovian.defender.ui.ScreensKt$HomeScreen$1.invoke(androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-28 05:14:53.408  1643  4031 D CryptdConnector: SND -> {10 cryptfs getpwtype}
+12-28 05:14:53.413  1345  1350 D VoldCryptCmdListener: cryptfs getpwtype
+12-28 05:14:53.414  1643  1736 D CryptdConnector: RCV <- {213 10 default}
+12-28 05:14:53.587  4962  4988 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=b055f877-7790-497d-a55b-cb832b7d5d27, tags={ os.rovian.defender.notify.DailyScan } ]
+12-28 05:14:53.649  4962  4968 I zygote64: Do partial code cache collection, code=250KB, data=211KB
+12-28 05:14:53.650  4962  4968 I zygote64: After code cache collection, code=249KB, data=211KB
+12-28 05:14:53.650  4962  4968 I zygote64: Increasing code cache capacity to 1024KB
+12-28 05:14:54.451  1643  1771 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 05:14:54.500  4962  4968 I zygote64: Do full code cache collection, code=501KB, data=377KB
+12-28 05:14:54.501  4962  4968 I zygote64: After code cache collection, code=402KB, data=263KB
+12-28 05:14:55.014  2173  3278 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 05:14:55.052  2173  3278 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-28 05:14:56.060  4962  4968 I zygote64: Do partial code cache collection, code=494KB, data=355KB
+12-28 05:14:56.060  4962  4968 I zygote64: After code cache collection, code=494KB, data=355KB
+12-28 05:14:56.060  4962  4968 I zygote64: Increasing code cache capacity to 2MB
+12-28 05:14:56.060  4962  4968 I zygote64: Compiler allocated 6MB to compile void android.view.ViewRootImpl.performTraversals()
+12-28 05:14:56.428  2173  3278 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-28 05:14:56.436  2173  3278 I Icing   : Indexing done com.google.android.googlequicksearchbox-suggest_query
+12-28 05:14:56.442  2173  3278 I Icing   : Indexing done com.google.android.gms-apps
+12-28 05:14:56.997  4962  4999 D ProfileInstaller: Installing profile for os.rovian.defender
+12-28 05:14:57.429  2173  4302 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 05:14:57.619  2173  4302 I Icing   : Indexing done com.google.android.gms-apps
+12-28 05:14:57.658  2173  4302 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 05:14:57.659  2173  4302 I Icing   : Indexing done com.google.android.gms-apps
+12-28 05:14:57.667  2173  4302 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 05:14:57.667  2173  4302 I Icing   : Indexing done com.google.android.gms-apps
+12-28 05:14:57.709  2173  4302 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 05:14:57.710  2173  4302 I Icing   : Indexing done com.google.android.gms-apps
+12-28 05:14:58.309  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:14:58.309  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:14:58.313  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:14:58.313  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:01.100  1643  1732 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-28 05:15:01.125  1643  1643 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.google.android.dialer: DDC.oR@AHE
+12-28 05:15:01.156  1780  5002 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:os.rovian.defender flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 05:15:01.156  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:15:01.156  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:01.191  1780  5002 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 05:15:01.194  1938  1938 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 05:15:01.194  1938  1938 D ImsResolver: maybeAddedImsService, packageName: os.rovian.defender
+12-28 05:15:02.292  2173  5008 I Vision  : Requesting optional module download of ocr.
+12-28 05:15:02.293  2173  5008 I Vision  : Checking for download completion for 150094 -- ocr
+12-28 05:15:02.295  2173  3278 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 05:15:02.334  2173  3278 I Icing   : Indexing done com.google.android.gms-apps
+12-28 05:15:02.334  2173  3278 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-28 05:15:02.341  2173  3278 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-28 05:15:02.587  2395  2569 W GmsLocationProvider: Error removing location updates: 16
+12-28 05:15:02.588  2395  2802 W GmsLocationProvider: Error removing location updates: 16
+12-28 05:15:02.596  1643  4339 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@4ff1547)
+12-28 05:15:02.598  1643  1668 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@4ff1547)
+12-28 05:15:03.029  1402  1424 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:15:03.037  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:03.039  5015  5015 D         : HostConnection::get() New Host Connection established 0x7142d962f780, tid 5015
+12-28 05:15:03.272  5018  5018 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 05:15:03.306  5018  5018 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:15:03.319  5018  5018 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 05:15:03.322  5018  5018 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1500.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=141122, downTime=141122, deviceId=0, source=0x1002 }
+12-28 05:15:03.322  1643  1731 I InputDispatcher: Dropping event because there is no touchable window at (540, 1500).
+12-28 05:15:03.323  1643  1834 W InputManager: Input event injection from pid 5018 failed.
+12-28 05:15:03.323  5018  5018 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1500.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=141122, downTime=141122, deviceId=0, source=0x1002 }
+12-28 05:15:03.323  1643  1834 W InputManager: Input event injection from pid 5018 failed.
+12-28 05:15:03.323  5018  5018 D AndroidRuntime: Shutting down VM
+12-28 05:15:07.380  1402  1724 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:15:07.392  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:07.393  5031  5031 D         : HostConnection::get() New Host Connection established 0x7455d522f780, tid 5031
+12-28 05:15:07.606  5034  5034 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 05:15:07.631  5034  5034 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:15:07.645  5034  5034 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 05:15:07.645  5034  5034 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=145447, downTime=145447, deviceId=-1, source=0x101 }
+12-28 05:15:07.652  5034  5034 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=145447, downTime=145447, deviceId=-1, source=0x101 }
+12-28 05:15:07.653  1643  1670 D AutofillManagerService: onBackKeyPressed()
+12-28 05:15:07.661  5034  5034 D AndroidRuntime: Shutting down VM
+12-28 05:15:07.691  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:07.692  1392  1392 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-28 05:15:07.692  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:07.708  4797  4828 D EGL_emulation: eglMakeCurrent: 0x73191c4740a0: ver 3 0 (tinfo 0x73191c4cb160)
+12-28 05:15:07.742  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:07.742  4962  4987 D EGL_emulation: eglMakeCurrent: 0x73191c477ac0: ver 3 0 (tinfo 0x73191af725c0)
+12-28 05:15:08.529  1643  4993 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 05:15:08.529  1643  4993 D OpenGLRenderer: Swap behavior 1
+12-28 05:15:08.530  1643  4993 D EGL_emulation: eglCreateContext: 0x73190641b980: maj 3 min 0 rcv 3
+12-28 05:15:08.533  1643  4993 D EGL_emulation: eglMakeCurrent: 0x73190641b980: ver 3 0 (tinfo 0x73190645dec0)
+12-28 05:15:08.805  2173  4285 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-28 05:15:08.805  2173  4285 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-28 05:15:08.807  2173  4285 I ChmraDebugLogger: [52] null
+12-28 05:15:08.808  2173  4285 W ChimeraConfigService: Retry attempt was throttled.
+12-28 05:15:10.714  1402  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:15:10.720  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:10.721  5047  5047 D         : HostConnection::get() New Host Connection established 0x79f08ca2f780, tid 5047
+12-28 05:15:10.896  5050  5050 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 05:15:10.926  5050  5050 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:15:10.939  5050  5050 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 05:15:10.940  5050  5050 W Monkey  : args: [-p, os.rovian.defender, -c, android.intent.category.LAUNCHER, 1]
+12-28 05:15:10.940  5050  5050 W Monkey  :  arg: "-p"
+12-28 05:15:10.940  5050  5050 W Monkey  :  arg: "os.rovian.defender"
+12-28 05:15:10.940  5050  5050 W Monkey  :  arg: "-c"
+12-28 05:15:10.940  5050  5050 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-28 05:15:10.940  5050  5050 W Monkey  :  arg: "1"
+12-28 05:15:10.940  5050  5050 W Monkey  : data="os.rovian.defender"
+12-28 05:15:10.940  5050  5050 W Monkey  : data="android.intent.category.LAUNCHER"
+12-28 05:15:10.952  1643  1669 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{d6b510d u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{671a8c2 5050 (unknown name)/2000/u-1 remote:fd1de37}: process gone or crashing
+12-28 05:15:10.966  1643  1985 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=os.rovian.defender/.DefenderActivity} from uid 2000
+12-28 05:15:10.966  1643  1985 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-28 05:15:10.966  1643  1985 W Binder  : java.lang.Throwable
+12-28 05:15:10.966  1643  1985 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-28 05:15:10.966  1643  1985 W Binder  : 	at android.app.IActivityController$Stub$Proxy.activityStarting(IActivityController.java:172)
+12-28 05:15:10.966  1643  1985 W Binder  : 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:445)
+12-28 05:15:10.966  1643  1985 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
+12-28 05:15:10.966  1643  1985 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityMayWait(ActivityStarter.java:827)
+12-28 05:15:10.966  1643  1985 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivityAsUser(ActivityManagerService.java:4497)
+12-28 05:15:10.966  1643  1985 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivity(ActivityManagerService.java:4464)
+12-28 05:15:10.966  1643  1985 W Binder  : 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:121)
+12-28 05:15:10.966  1643  1985 W Binder  : 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+12-28 05:15:10.966  1643  1985 W Binder  : 	at android.os.Binder.execTransact(Binder.java:674)
+12-28 05:15:10.971  5050  5050 I Monkey  : Events injected: 1
+12-28 05:15:10.985  5050  5050 I Monkey  : ## Network stats: elapsed time=7ms (0ms mobile, 0ms wifi, 7ms not connected)
+12-28 05:15:10.985  5050  5050 I com.android.commands.monkey: System.exit called, status: 0
+12-28 05:15:10.986  5050  5050 I AndroidRuntime: VM exiting with result code 0.
+12-28 05:15:10.994  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:11.005  1643  3993 D CryptdConnector: SND -> {11 cryptfs getpwtype}
+12-28 05:15:11.007  1345  1350 D VoldCryptCmdListener: cryptfs getpwtype
+12-28 05:15:11.008  1643  1736 D CryptdConnector: RCV <- {213 11 default}
+12-28 05:15:11.013  4797  4828 D EGL_emulation: eglMakeCurrent: 0x73191c4740a0: ver 3 0 (tinfo 0x73191c4cb160)
+12-28 05:15:11.019  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:11.084  1815  1994 D         : HostConnection::get() New Host Connection established 0x73191f039360, tid 1994
+12-28 05:15:11.143  4962  4968 I zygote64: Compiler allocated 4MB to compile void os.rovian.core.glass.BlueGlassKt.GlassNavBar(java.util.List, int, kotlin.jvm.functions.Function1, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
+12-28 05:15:11.188  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:11.189  1392  1392 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-28 05:15:11.190  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:11.290  4962  4987 D EGL_emulation: eglMakeCurrent: 0x73191c477ac0: ver 3 0 (tinfo 0x73191af725c0)
+12-28 05:15:11.304  1643  1677 I ActivityManager: Displayed os.rovian.defender/.DefenderActivity: +332ms
+12-28 05:15:11.427  4962  4968 I zygote64: Do full code cache collection, code=1003KB, data=743KB
+12-28 05:15:11.427  4962  4968 I zygote64: After code cache collection, code=994KB, data=681KB
+12-28 05:15:11.674  4962  4968 I zygote64: Do partial code cache collection, code=1003KB, data=689KB
+12-28 05:15:11.675  4962  4968 I zygote64: After code cache collection, code=1003KB, data=689KB
+12-28 05:15:11.677  4962  4968 I zygote64: Increasing code cache capacity to 3MB
+12-28 05:15:11.756  1643  4993 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 05:15:11.756  1643  4993 D OpenGLRenderer: Swap behavior 1
+12-28 05:15:11.759  1643  4993 D EGL_emulation: eglCreateContext: 0x73190641b980: maj 3 min 0 rcv 3
+12-28 05:15:11.764  1643  4993 D EGL_emulation: eglMakeCurrent: 0x73190641b980: ver 3 0 (tinfo 0x73190645dec0)
+12-28 05:15:12.172  1643  1771 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 05:15:12.294  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:15:12.294  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:12.301  2173  5044 I Vision  : Requesting optional module download of ocr.
+12-28 05:15:12.301  2173  5044 I Vision  : Exceeded maximum feature download tries for ocr
+12-28 05:15:12.301  2173  5044 W Vision  : Request of optional module download of ocr failed.
+12-28 05:15:12.301  2173  5044 I Vision  : Checking for download completion for 160103 -- ocr
+12-28 05:15:14.084  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:15:14.084  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:14.091  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:15:14.091  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:14.096  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:15:14.096  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:16.026  1402  1427 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:15:16.036  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:16.038  5065  5065 D         : HostConnection::get() New Host Connection established 0x72a12f02f780, tid 5065
+12-28 05:15:16.204  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:16.213  1643  1670 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-28 05:15:16.228  1643  1670 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w640dp h296dp 160dpi nrml long land finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 640, 320) s.10}
+12-28 05:15:16.231  1643  1732 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-28 05:15:16.232  1643  1732 I InputReader: Device reconfigured: id=0, name='qwerty2', size 320x640, orientation 1, mode 1, display id 0
+12-28 05:15:16.240  1643  1670 I ActivityManager: Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w640dp h296dp 160dpi nrml long land finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 640, 320) s.10} for displayId=0
+12-28 05:15:16.267  1774  5076 I zygote64: Deoptimizing android.os.Parcelable[] cht.a(android.os.Parcel, android.os.Parcelable$Creator) due to JIT inline cache
+12-28 05:15:16.282  1815  2128 D EGL_emulation: eglMakeCurrent: 0x73191af889e0: ver 3 0 (tinfo 0x73191aeff120)
+12-28 05:15:16.284  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 65536
+12-28 05:15:16.286  1815  1815 D StatusBar: disable<e i a s b h r c s q >
+12-28 05:15:16.289  1815  2128 D EGL_emulation: eglMakeCurrent: 0x73191af889e0: ver 3 0 (tinfo 0x73191aeff120)
+12-28 05:15:16.294  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 65536
+12-28 05:15:16.296  4962  4987 D EGL_emulation: eglMakeCurrent: 0x73191c477ac0: ver 3 0 (tinfo 0x73191af725c0)
+12-28 05:15:16.302  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:16.318  4962  4987 D EGL_emulation: eglMakeCurrent: 0x73191c477ac0: ver 3 0 (tinfo 0x73191af725c0)
+12-28 05:15:16.330  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:16.334  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 65536
+12-28 05:15:16.346  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:16.347  1643  1713 I WindowManager: Screen frozen for +147ms due to Window{8ea59ed u0 os.rovian.defender/os.rovian.defender.DefenderActivity}
+12-28 05:15:17.650  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:15:17.650  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:18.383  1643  1677 I zygote64: Explicit concurrent copying GC freed 18476(1506KB) AllocSpace objects, 12(240KB) LOS objects, 42% free, 7MB/13MB, paused 551us total 20.745ms
+12-28 05:15:18.384  1643  1652 D         : HostConnection::get() New Host Connection established 0x73191f196bc0, tid 1652
+12-28 05:15:19.335  1400  1400 I boot-pipe: done populating /dev/random
+12-28 05:15:21.241  1402  2023 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:15:21.256  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:21.257  5081  5081 D         : HostConnection::get() New Host Connection established 0x7410bb02f780, tid 5081
+12-28 05:15:21.384  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:21.390  1643  1670 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-28 05:15:21.397  1643  1732 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-28 05:15:21.397  1643  1732 I InputReader: Device reconfigured: id=0, name='qwerty2', size 320x640, orientation 0, mode 1, display id 0
+12-28 05:15:21.399  1643  1670 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h616dp 160dpi nrml long port finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 320, 640) s.11}
+12-28 05:15:21.399  1643  1670 I ActivityManager: Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h616dp 160dpi nrml long port finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 320, 640) s.11} for displayId=0
+12-28 05:15:21.444  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:15:21.444  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:21.463  4962  4987 D EGL_emulation: eglMakeCurrent: 0x73191c477ac0: ver 3 0 (tinfo 0x73191af725c0)
+12-28 05:15:21.465  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:21.468  1815  1815 D StatusBar: disable<e i a s b h r c s q >
+12-28 05:15:21.475  4962  4987 D EGL_emulation: eglMakeCurrent: 0x73191c477ac0: ver 3 0 (tinfo 0x73191af725c0)
+12-28 05:15:21.485  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:21.500  1815  2128 D EGL_emulation: eglMakeCurrent: 0x73191af889e0: ver 3 0 (tinfo 0x73191aeff120)
+12-28 05:15:21.505  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 32768
+12-28 05:15:21.509  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:21.510  1815  2128 D EGL_emulation: eglMakeCurrent: 0x73191af889e0: ver 3 0 (tinfo 0x73191aeff120)
+12-28 05:15:21.529  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 32768
+12-28 05:15:21.547  1643  1713 I WindowManager: Screen frozen for +164ms due to Window{be2ba5b u0 StatusBar}
+12-28 05:15:21.542  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 32768
+12-28 05:15:22.689  2173  5090 I Vision  : Requesting optional module download of ocr.
+12-28 05:15:22.707  2173  5090 I Vision  : Checking for download completion for 170508 -- ocr
+12-28 05:15:22.713  2173  5091 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-28 05:15:23.586  1643  1677 I zygote64: Explicit concurrent copying GC freed 7341(618KB) AllocSpace objects, 3(60KB) LOS objects, 42% free, 7MB/13MB, paused 589us total 21.719ms
+12-28 05:15:25.421  1402  1724 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:15:25.428  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:25.429  5094  5094 D         : HostConnection::get() New Host Connection established 0x7ab45282f780, tid 5094
+12-28 05:15:25.549  1643  1985 I ActivityManager: Force stopping os.rovian.defender appid=10078 user=0: from pid 5099
+12-28 05:15:25.550  1643  1985 I ActivityManager: Killing 4962:os.rovian.defender/u0a78 (adj 0): stop os.rovian.defender
+12-28 05:15:25.550  1643  1985 W ActivityManager: Force removing ActivityRecord{408f109 u0 os.rovian.defender/.DefenderActivity t9}: app died, no saved state
+12-28 05:15:25.557  1643  1985 I WindowManager: Failed to capture screenshot of Token{7358f0e ActivityRecord{408f109 u0 os.rovian.defender/.DefenderActivity t9 f}} appWin=Window{8ea59ed u0 os.rovian.defender/os.rovian.defender.DefenderActivity} drawState=4
+12-28 05:15:25.577  1938  1938 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 05:15:25.592  1643  1677 W ActivityManager: setHasOverlayUi called on unknown pid: 4962
+12-28 05:15:25.602  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:25.606  1392  1392 I chatty  : uid=1000(system) allocator@2.0-s identical 2 lines
+12-28 05:15:25.619  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:25.625  4797  4828 D EGL_emulation: eglMakeCurrent: 0x73191c4740a0: ver 3 0 (tinfo 0x73191c4cb160)
+12-28 05:15:25.631  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:25.642  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:25.698  5101  5101 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 05:15:25.730  5101  5101 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:15:25.746  5101  5101 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 05:15:25.746  5101  5101 W Monkey  : args: [-p, os.rovian.defender, -c, android.intent.category.LAUNCHER, 1]
+12-28 05:15:25.747  5101  5101 W Monkey  :  arg: "-p"
+12-28 05:15:25.747  5101  5101 W Monkey  :  arg: "os.rovian.defender"
+12-28 05:15:25.748  5101  5101 W Monkey  :  arg: "-c"
+12-28 05:15:25.748  5101  5101 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-28 05:15:25.748  5101  5101 W Monkey  :  arg: "1"
+12-28 05:15:25.748  5101  5101 W Monkey  : data="os.rovian.defender"
+12-28 05:15:25.749  5101  5101 W Monkey  : data="android.intent.category.LAUNCHER"
+12-28 05:15:25.761  1643  1669 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{8c8772e u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{d3ef2cf 5101 (unknown name)/2000/u-1 remote:ae46530}: process gone or crashing
+12-28 05:15:25.777  1643  1834 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=os.rovian.defender/.DefenderActivity} from uid 2000
+12-28 05:15:25.777  1643  1834 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-28 05:15:25.777  1643  1834 W Binder  : java.lang.Throwable
+12-28 05:15:25.777  1643  1834 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-28 05:15:25.777  1643  1834 W Binder  : 	at android.app.IActivityController$Stub$Proxy.activityStarting(IActivityController.java:172)
+12-28 05:15:25.777  1643  1834 W Binder  : 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:445)
+12-28 05:15:25.777  1643  1834 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
+12-28 05:15:25.777  1643  1834 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityMayWait(ActivityStarter.java:827)
+12-28 05:15:25.777  1643  1834 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivityAsUser(ActivityManagerService.java:4497)
+12-28 05:15:25.777  1643  1834 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivity(ActivityManagerService.java:4464)
+12-28 05:15:25.777  1643  1834 W Binder  : 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:121)
+12-28 05:15:25.777  1643  1834 W Binder  : 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+12-28 05:15:25.777  1643  1834 W Binder  : 	at android.os.Binder.execTransact(Binder.java:674)
+12-28 05:15:25.782  5101  5101 I Monkey  : Events injected: 1
+12-28 05:15:25.787  5111  5111 I zygote64: Late-enabling -Xcheck:jni
+12-28 05:15:25.793  1643  1834 I ActivityManager: Start proc 5111:os.rovian.defender/u0a78 for activity os.rovian.defender/.DefenderActivity
+12-28 05:15:25.794  5111  5111 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 05:15:25.797  5101  5101 I Monkey  : ## Network stats: elapsed time=8ms (0ms mobile, 0ms wifi, 8ms not connected)
+12-28 05:15:25.803  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:25.813  5101  5101 I com.android.commands.monkey: System.exit called, status: 0
+12-28 05:15:25.813  5101  5101 I AndroidRuntime: VM exiting with result code 0.
+12-28 05:15:25.839  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:25.840  1643  3759 D         : HostConnection::get() New Host Connection established 0x73191f197be0, tid 3759
+12-28 05:15:25.841  4797  4828 D EGL_emulation: eglMakeCurrent: 0x73191c4740a0: ver 3 0 (tinfo 0x73191c4cb160)
+12-28 05:15:25.848  1815  2500 D         : HostConnection::get() New Host Connection established 0x73191f03a020, tid 2500
+12-28 05:15:25.876  5111  5111 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-28 05:15:25.888  5111  5111 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-28 05:15:25.888  5111  5111 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-28 05:15:25.903  1815  1822 I zygote64: Do full code cache collection, code=252KB, data=178KB
+12-28 05:15:25.903  1815  1822 I zygote64: After code cache collection, code=224KB, data=137KB
+12-28 05:15:25.938  5111  5111 W zygote64: Class androidx.compose.runtime.snapshots.SnapshotStateList failed lock verification and will run slower.
+12-28 05:15:25.938  5111  5111 W zygote64: Common causes for lock verification issues are non-optimized dex code
+12-28 05:15:25.938  5111  5111 W zygote64: and incorrect proguard optimizations.
+12-28 05:15:26.013  1402  1724 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:15:26.014  5111  5138 D OpenGLRenderer: HWUI GL Pipeline
+12-28 05:15:26.064  1643  1834 D CryptdConnector: SND -> {12 cryptfs getpwtype}
+12-28 05:15:26.064  1345  1350 D VoldCryptCmdListener: cryptfs getpwtype
+12-28 05:15:26.065  1643  1736 D CryptdConnector: RCV <- {213 12 default}
+12-28 05:15:26.170  5111  5117 I zygote64: Do partial code cache collection, code=28KB, data=22KB
+12-28 05:15:26.171  5111  5117 I zygote64: After code cache collection, code=25KB, data=21KB
+12-28 05:15:26.171  5111  5117 I zygote64: Increasing code cache capacity to 128KB
+12-28 05:15:26.249  5111  5117 I zygote64: Do partial code cache collection, code=61KB, data=46KB
+12-28 05:15:26.249  5111  5117 I zygote64: After code cache collection, code=61KB, data=46KB
+12-28 05:15:26.249  5111  5117 I zygote64: Increasing code cache capacity to 256KB
+12-28 05:15:26.356  5111  5117 I zygote64: Do full code cache collection, code=123KB, data=107KB
+12-28 05:15:26.357  5111  5117 I zygote64: After code cache collection, code=94KB, data=66KB
+12-28 05:15:26.418  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:26.419  5111  5138 D         : HostConnection::get() New Host Connection established 0x73191aeb4600, tid 5138
+12-28 05:15:26.420  5111  5138 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 05:15:26.420  5111  5138 D OpenGLRenderer: Swap behavior 1
+12-28 05:15:26.421  5111  5138 D EGL_emulation: eglCreateContext: 0x731928da8220: maj 3 min 0 rcv 3
+12-28 05:15:26.421  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:26.421  5111  5138 D EGL_emulation: eglMakeCurrent: 0x731928da8220: ver 3 0 (tinfo 0x73191aef5e20)
+12-28 05:15:26.424  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:26.479  5111  5117 I zygote64: Do partial code cache collection, code=124KB, data=118KB
+12-28 05:15:26.479  5111  5117 I zygote64: After code cache collection, code=124KB, data=118KB
+12-28 05:15:26.479  5111  5117 I zygote64: Increasing code cache capacity to 512KB
+12-28 05:15:26.568  5111  5138 D EGL_emulation: eglMakeCurrent: 0x731928da8220: ver 3 0 (tinfo 0x73191aef5e20)
+12-28 05:15:27.582  1643  1677 I ActivityManager: Displayed os.rovian.defender/.DefenderActivity: +1s799ms
+12-28 05:15:27.619  5111  5117 I zygote64: Do full code cache collection, code=249KB, data=211KB
+12-28 05:15:27.620  5111  5117 I zygote64: After code cache collection, code=195KB, data=141KB
+12-28 05:15:27.640  5111  5111 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+12-28 05:15:27.684  5111  5117 I zygote64: Do partial code cache collection, code=210KB, data=188KB
+12-28 05:15:27.685  5111  5117 I zygote64: After code cache collection, code=207KB, data=188KB
+12-28 05:15:27.685  5111  5117 I zygote64: Increasing code cache capacity to 1024KB
+12-28 05:15:27.685  5111  5117 I zygote64: JIT allocated 56KB for stack maps of void os.rovian.defender.ui.ScreensKt$HomeScreen$1.invoke(androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-28 05:15:27.685  5111  5117 I zygote64: Compiler allocated 12MB to compile void os.rovian.defender.ui.ScreensKt$HomeScreen$1.invoke(androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-28 05:15:28.287  2488  3266 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-28 05:15:28.287  2488  2488 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-28 05:15:28.292  2488  2488 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-28 05:15:28.295  2488  2488 I Dialer  : VvmTaskReceiver - task received
+12-28 05:15:28.295  2488  2488 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-28 05:15:28.295  2488  2488 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-28 05:15:28.295  2488  2488 I Dialer  : RetryPolicy - retry #2 for com.android.voicemail.impl.ActivationTask@7816a67 queued, executing in 5000
+12-28 05:15:28.295  2488  2488 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@7816a67 added
+12-28 05:15:28.295  2488  2488 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-28 05:15:28.295  2488  2488 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-28 05:15:28.355  5111  5117 I zygote64: Do full code cache collection, code=501KB, data=424KB
+12-28 05:15:28.355  5111  5117 I zygote64: After code cache collection, code=396KB, data=307KB
+12-28 05:15:29.109  5111  5117 I zygote64: Do partial code cache collection, code=453KB, data=380KB
+12-28 05:15:29.109  5111  5117 I zygote64: After code cache collection, code=453KB, data=380KB
+12-28 05:15:29.112  5111  5117 I zygote64: Increasing code cache capacity to 2MB
+12-28 05:15:29.112  5111  5117 I zygote64: Compiler allocated 6MB to compile void android.view.ViewRootImpl.performTraversals()
+12-28 05:15:30.077  1643  1771 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 05:15:31.874  5111  5144 D ProfileInstaller: Installing profile for os.rovian.defender
+12-28 05:15:32.711  1643  1668 E memtrack: Couldn't load memtrack module
+12-28 05:15:32.711  1643  1668 W android.os.Debug: failed to get memory consumption info: -1
+12-28 05:15:32.718  2173  5145 I Vision  : Requesting optional module download of ocr.
+12-28 05:15:32.718  2173  5145 I Vision  : Checking for download completion for 180520 -- ocr
+12-28 05:15:33.298  2488  3266 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@7816a67
+12-28 05:15:33.300  2488  3266 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, [e2f7d48dd2b5ca523e7313cf4ba0f6ea830b6281], UserHandle{0} already migrated
+12-28 05:15:33.324  2488  3266 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-28 05:15:33.325  2488  3266 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-28 05:15:33.345  2488  3266 I Dialer  : TelephonyMangerCompat.setVisualVoicemailSmsFilterSettings - using TelephonyManager
+12-28 05:15:33.353  2488  3266 I Dialer  : TelephonyMangerCompat.sendVisualVoicemailSms - using TelephonyManager
+12-28 05:15:35.861  1402  2044 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 05:15:35.871  1392  1392 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 05:15:35.873  5148  5148 D         : HostConnection::get() New Host Connection established 0x75a14d82f780, tid 5148
